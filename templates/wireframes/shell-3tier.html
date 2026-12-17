@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nasty Framework — Three-Tier Workbench Wireframe Reference</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-2: #1c222b;
+      --border: #2c3440;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #388bfd;
+      --accent-soft: rgba(56, 139, 253, 0.14);
+      --ok: #3fb950;
+      --warn: #d29922;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 32px 48px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    h1 { margin: 0 0 6px; font-size: 20px; font-weight: 600; }
+    .subtitle { margin: 0 0 24px; color: var(--muted); max-width: 860px; }
+    .tiers {
+      display: grid;
+      grid-template-columns: minmax(520px, 1.45fr) minmax(320px, 1fr) minmax(240px, 0.72fr);
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 1200px) {
+      .tiers { grid-template-columns: 1fr; }
+    }
+    .tier-block { display: flex; flex-direction: column; gap: 10px; }
+    .tier-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tier-meta h2 { margin: 0; font-size: 14px; font-weight: 600; }
+    .tier-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 139, 253, 0.35);
+      border-radius: 999px;
+      padding: 2px 8px;
+    }
+    .frame {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+    }
+    .frame-desktop { height: 520px; }
+    .frame-foldable { height: 520px; }
+    .frame-phone { height: 520px; position: relative; }
+
+    /* Shared chrome primitives */
+    .topbar {
+      height: 36px;
+      padding: 0 10px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .nav-item {
+      font-size: 11.5px;
+      color: var(--muted);
+      padding: 3px 7px;
+      border-radius: 5px;
+    }
+    .nav-item.active { color: var(--text); background: var(--surface-2); }
+    .spacer { flex: 1; }
+    .icon-sq {
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: var(--surface-2);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 10px;
+      flex-shrink: 0;
+    }
+    .icon-sq.accent { border-color: var(--accent); color: var(--accent); }
+    .tabsbar {
+      height: 30px;
+      padding: 0 10px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .tab {
+      font-size: 11px;
+      color: var(--muted);
+      padding: 3px 8px;
+      border: 1px solid transparent;
+      border-radius: 5px 5px 0 0;
+      white-space: nowrap;
+    }
+    .tab.active {
+      color: var(--text);
+      border-color: var(--border);
+      border-top: 2px solid var(--accent);
+      background: var(--surface);
+    }
+    .body-split {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      overflow: hidden;
+    }
+    .body-col {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .left-sidebar {
+      width: 132px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pill-select {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 4px 7px;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      font-size: 10px;
+    }
+    .seg span { padding: 3px 6px; color: var(--muted); }
+    .seg span.on { background: var(--accent-soft); color: var(--accent); }
+    .side-link {
+      font-size: 11px;
+      color: var(--muted);
+      padding: 4px 6px;
+      border-radius: 5px;
+    }
+    .side-link.on { background: var(--accent-soft); color: var(--text); }
+
+    /* Compact entity bar for <= 720px */
+    .entity-bar {
+      min-height: 36px;
+      padding: 5px 10px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Unified single header + aligned content */
+    .entity-header {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .entity-header strong { font-size: 13px; }
+    .entity-header .sec { color: var(--muted); font-weight: 500; }
+    .env-chip {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 1px 6px;
+    }
+    .canvas {
+      flex: 1;
+      min-height: 0;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+    .gutter-guide {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 16px;
+      border-left: 1px dashed rgba(63, 185, 80, 0.55);
+      pointer-events: none;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      overflow: hidden;
+    }
+    .card-h {
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .card-b { padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
+    .row-line { display: flex; align-items: center; gap: 6px; font-size: 11px; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); flex-shrink: 0; }
+    .sub-line { font-family: var(--mono); font-size: 10px; color: var(--muted); padding-left: 12px; }
+
+    /* Docked right rail */
+    .dock {
+      width: 210px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+    .dock-head {
+      height: 36px;
+      padding: 0 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .dock-tab {
+      font-size: 10.5px;
+      color: var(--muted);
+      padding: 8px 5px;
+      border-bottom: 2px solid transparent;
+    }
+    .dock-tab.on { color: var(--text); border-bottom-color: var(--accent); }
+    .dock-body {
+      flex: 1;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .msg {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    .composer {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 7px;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    /* Collapsed right-edge rail */
+    .rail-strip {
+      width: 36px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: 8px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Phone bottom drawer */
+    .phone-drawer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 150px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-radius: 12px 12px 0 0;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      padding: 6px 10px 10px;
+      gap: 8px;
+    }
+    .grabber {
+      width: 36px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border);
+      margin: 0 auto;
+    }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text);
+    }
+
+    /* Notes list */
+    .notes {
+      margin: 0;
+      padding-left: 16px;
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .notes strong { color: var(--text); font-weight: 500; }
+    .budget-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .budget-table th, .budget-table td {
+      text-align: left;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .budget-table th {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--surface-2);
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <h1>Nasty Framework — Three-Tier Workbench Wireframe Reference</h1>
+  <p class="subtitle">
+    Domain-neutral spatial contract for <code>references/workbench-ux.md</code> (synthetic example:
+    tenant <code>t_acme</code>, workspace <code>ws_cs_1042</code> / Customer Support Case). Inspect this layout
+    before writing shell CSS, and enforce its geometry with <code>templates/ui-invariants.spec.ts</code>.
+  </p>
+
+  <div class="tiers">
+    <!-- TIER 1: DESKTOP -->
+    <section class="tier-block" aria-label="Desktop tier">
+      <div class="tier-meta">
+        <h2>1. Desktop</h2>
+        <span class="tier-badge">&gt;= 1024px · 1440×900</span>
+      </div>
+      <div class="frame frame-desktop">
+        <div class="topbar">
+          <span class="nav-item">Home</span>
+          <span class="nav-item active">Cases</span>
+          <span class="nav-item">Board</span>
+          <span class="spacer"></span>
+          <span class="icon-sq" title="Theme">◐</span>
+          <span class="icon-sq" title="Account">BO</span>
+        </div>
+        <div class="tabsbar">
+          <span class="tab">Home</span>
+          <span class="tab">Customer Support Case / Workspace</span>
+          <span class="tab active">Customer Support Case / Overview ×</span>
+        </div>
+        <div class="body-split">
+          <aside class="left-sidebar">
+            <div class="pill-select"><span>Customer Support Case</span><span>▾</span></div>
+            <div class="seg"><span>Draft</span><span class="on">Live</span></div>
+            <div class="side-link on">Overview</div>
+            <div class="side-link">Activity</div>
+            <div class="side-link">Workspace</div>
+            <div class="side-link">Board</div>
+            <div class="side-link">Settings</div>
+          </aside>
+          <div class="body-col">
+            <div class="entity-header">
+              <strong>Customer Support Case <span class="sec">/ Overview</span></strong>
+              <span class="env-chip">live</span>
+              <span class="spacer"></span>
+              <span class="icon-sq">⚙</span>
+              <span class="icon-sq">↻</span>
+            </div>
+            <div class="canvas">
+              <div class="gutter-guide" title="Aligned left edge"></div>
+              <div class="grid-2">
+                <div class="card">
+                  <div class="card-h">Files (2)</div>
+                  <div class="card-b">
+                    <div class="row-line"><span class="dot"></span><strong>support-case.md</strong></div>
+                    <div class="sub-line">notes/support-case.md · ver_1</div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-h">Artifacts (1)</div>
+                  <div class="card-b">
+                    <div class="row-line"><span class="dot"></span><strong>tickets.csv</strong></div>
+                    <div class="sub-line">exports/tickets.csv · 4 rows</div>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-h">Workspace route rule</div>
+                <div class="card-b">
+                  <div class="row-line">Workspace page renders files / active document directly — never a second rail.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <aside class="dock">
+            <div class="dock-head">
+              <span class="dock-tab">Files</span>
+              <span class="dock-tab on">Chat</span>
+              <span class="dock-tab">Settings</span>
+              <span class="spacer"></span>
+              <span class="icon-sq" title="Board">▤</span>
+              <span class="icon-sq" title="Expand">⤢</span>
+              <span class="icon-sq" title="Fold">⇥</span>
+            </div>
+            <div class="dock-body">
+              <div class="msg">Session dropdown ▾ · resizable up to 50% viewport width</div>
+              <div class="composer"><span>[ws_cs_1042] Ask…</span><span class="spacer"></span><span>↵</span></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <ul class="notes">
+        <li><strong>Single header + aligned gutter</strong> (green dashed line): header title and body cards share one left edge (<code>&lt;= 2px</code> delta).</li>
+        <li><strong>Uniform square icon buttons</strong> (<code>28×28px</code>, <code>16×16</code> stroke-matched SVGs) across dock header and collapsed rail.</li>
+        <li><strong>Docked rail</strong> resizes up to 50% width; fullscreen keeps header action parity without duplicate dock/close buttons.</li>
+      </ul>
+    </section>
+
+    <!-- TIER 2: TABLET / FOLDABLE -->
+    <section class="tier-block" aria-label="Tablet and foldable tier">
+      <div class="tier-meta">
+        <h2>2. Tablet / Foldable</h2>
+        <span class="tier-badge">600–1023px · 700×840</span>
+      </div>
+      <div class="frame frame-foldable">
+        <div class="topbar">
+          <span class="icon-sq" title="Menu">☰</span>
+          <span class="nav-item active">Acme Workbench</span>
+          <span class="spacer"></span>
+          <span class="icon-sq">◐</span>
+          <span class="icon-sq">BO</span>
+        </div>
+        <div class="tabsbar">
+          <span class="tab">Home</span>
+          <span class="tab active">Customer Support Case / Activity ×</span>
+        </div>
+        <div class="body-split">
+          <div class="body-col">
+            <div class="entity-bar">
+              <span class="pill-select"><span>Customer Support Case</span><span>▾</span></span>
+              <span class="pill-select"><span>Activity</span><span>▾</span></span>
+              <span class="spacer"></span>
+              <span class="seg"><span>Draft</span><span class="on">Live</span></span>
+            </div>
+            <div class="entity-header">
+              <strong>Customer Support Case <span class="sec">/ Activity</span></strong>
+              <span class="env-chip">live</span>
+              <span class="spacer"></span>
+              <span class="icon-sq">⚙</span>
+              <span class="icon-sq">↻</span>
+            </div>
+            <div class="canvas">
+              <div class="gutter-guide"></div>
+              <div class="card">
+                <div class="card-h">Recent Runs (1)</div>
+                <div class="card-b">
+                  <div class="row-line"><span class="dot"></span><strong>policy-lookup</strong></div>
+                  <div class="sub-line">run_case1042_01 · replay-safe</div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-h">Board Scroll Host</div>
+                <div class="card-b">
+                  <div class="row-line">Flex-column host (<code>overflow: hidden</code>) + bounded inner scroller (<code>overflow-x: auto</code>).</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <aside class="rail-strip" aria-label="Collapsed right rail">
+            <span class="icon-sq" title="Files">F</span>
+            <span class="icon-sq accent" title="Chat">&gt;_</span>
+            <span class="icon-sq" title="Settings">⚙</span>
+            <span class="icon-sq" title="Board">▤</span>
+          </aside>
+        </div>
+      </div>
+      <ul class="notes">
+        <li><strong>Compact entity bar (<code>&lt;= 720px</code>):</strong> stays a top-bar button (not a permanent left sidebar) with <code>[Entity ▾] [Section ▾]</code> on the left and scope toggle on the right.</li>
+        <li><strong>Collapsed right rail:</strong> exact 1:1 mirror of open panel tabs/actions in the same order (Files, Chat, Settings, Board).</li>
+        <li><strong>Horizontal open-tabs strip</strong> stays visible; never falls back to the phone bottom drawer.</li>
+      </ul>
+    </section>
+
+    <!-- TIER 3: PHONE -->
+    <section class="tier-block" aria-label="Phone tier">
+      <div class="tier-meta">
+        <h2>3. Phone</h2>
+        <span class="tier-badge">&lt; 600px · 390×844</span>
+      </div>
+      <div class="frame frame-phone">
+        <div class="topbar">
+          <span class="icon-sq">☰</span>
+          <span class="pill-select"><span>Tabs (2)</span><span>▾</span></span>
+          <span class="spacer"></span>
+          <span class="icon-sq accent">&gt;_</span>
+        </div>
+        <div class="entity-bar">
+          <span class="pill-select"><span>Board</span></span>
+          <span class="pill-select"><span>Filters (1)</span></span>
+          <span class="spacer"></span>
+          <span class="icon-sq">↻</span>
+        </div>
+        <div class="entity-bar" style="background: var(--bg);">
+          <span class="seg"><span class="on">All</span><span>Cases</span><span>Ops</span></span>
+          <span class="pill-select" style="flex:1;"><span>All workspaces</span><span>▾</span></span>
+        </div>
+        <div class="canvas" style="padding-bottom: 162px;">
+          <div class="card">
+            <div class="card-h">Column 1 · Swipe →</div>
+            <div class="card-b">
+              <div class="row-line"><span class="dot"></span><strong>Customer Support Case reply</strong></div>
+              <div class="sub-line">touch-action: pan-x pan-y</div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-drawer">
+          <div class="grabber" title="Pull and drag to snap or dismiss"></div>
+          <div class="drawer-head">
+            <strong>Agent Terminal</strong>
+            <span class="env-chip">ws_cs_1042</span>
+          </div>
+          <div class="msg">No × close or expand/shrink chrome — pull &amp; drag handle to snap (peek / half / full).</div>
+          <div class="composer"><span>Ask…</span><span class="spacer"></span><span>↵</span></div>
+        </div>
+      </div>
+      <ul class="notes">
+        <li><strong>2-row mobile toolbar cap:</strong> title + <code>Filters (N)</code> on row 1, primary scope/entity picker on row 2; secondary filters collapse behind the toggle.</li>
+        <li><strong>Non-modal bottom drawer:</strong> pull-and-drag handle (no <code>×</code> or desktop resize buttons); canvas bottom padding follows drawer height.</li>
+        <li><strong>Workspace route:</strong> renders files directly — never a duplicate tab strip or drawer-placeholder box.</li>
+      </ul>
+    </section>
+  </div>
+
+  <table class="budget-table">
+    <thead>
+      <tr>
+        <th>Invariant</th>
+        <th>Budget / Contract</th>
+        <th>Automated Check</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Sibling control collisions</td>
+        <td><code>0</code> overlapping sibling buttons/inputs/selects at <code>1440×900</code>, <code>700×840</code>, <code>390×844</code></td>
+        <td><code>ui-invariants.spec.ts</code> — bounding-box intersection check</td>
+      </tr>
+      <tr>
+        <td>Header &amp; content left alignment</td>
+        <td>Single unified header; <code>|header.left - firstCard.left| &lt;= 2px</code>; no duplicate nested <code>.page-title</code></td>
+        <td><code>ui-invariants.spec.ts</code> — single-header &amp; gutter check</td>
+      </tr>
+      <tr>
+        <td>Rail &amp; header icon buttons</td>
+        <td>Uniform square hit target (e.g. <code>28×28px</code>) and matching <code>16×16</code> stroke SVGs</td>
+        <td><code>ui-invariants.spec.ts</code> — action-button size parity check</td>
+      </tr>
+      <tr>
+        <td>Mobile filter toolbar height</td>
+        <td>At most 2 visible rows (<code>&lt;= 96px</code>) when secondary filters are collapsed</td>
+        <td><code>ui-invariants.spec.ts</code> — mobile toolbar height budget</td>
+      </tr>
+      <tr>
+        <td>Horizontal board scrolling</td>
+        <td><code>scrollWidth &gt; clientWidth</code> and assigning <code>scrollLeft &gt; 0</code> actually advances</td>
+        <td><code>ui-invariants.spec.ts</code> — horizontal scroll container check</td>
+      </tr>
+      <tr>
+        <td>Workspace route purity</td>
+        <td>No nested rail tablist or drawer-placeholder gate inside the workspace page</td>
+        <td><code>ui-invariants.spec.ts</code> — workspace no-duplicate-rail check</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>

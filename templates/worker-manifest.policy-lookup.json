@@ -1,0 +1,40 @@
+{
+  "worker_id": "support.policy_lookup",
+  "manifest_version": 2,
+  "display_name": "Refund policy lookup",
+  "role": "Answers one bounded question: which policy paragraph applies to this ticket, and what is the refund window?",
+  "allowed_tool_ids": [
+    "case-tools.lookup_ticket"
+  ],
+  "may_delegate": false,
+  "max_depth": 0,
+  "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["ticket_id", "question"],
+    "properties": {
+      "ticket_id": {"type": "string", "pattern": "^TCK-[0-9]{4}-[0-9]{2}$"},
+      "question": {"type": "string", "maxLength": 500}
+    }
+  },
+  "result_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["policy_ref", "refund_window_days", "artifact_ids"],
+    "properties": {
+      "policy_ref": {"type": "string"},
+      "refund_window_days": {"type": "integer", "minimum": 0},
+      "artifact_ids": {"type": "array", "items": {"type": "string", "pattern": "^art_"}}
+    }
+  },
+  "budget_defaults": {
+    "max_wall_ms": 60000,
+    "max_turns": 4,
+    "max_tool_calls": 2,
+    "max_child_runs": 0,
+    "max_cost_units": 8,
+    "max_output_bytes": 16384
+  },
+  "approval_policy": {},
+  "model_policy": "fast-extraction"
+}

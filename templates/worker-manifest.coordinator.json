@@ -1,0 +1,46 @@
+{
+  "worker_id": "support.coordinator",
+  "manifest_version": 3,
+  "display_name": "Support case coordinator",
+  "role": "Owns one case run: reads the attached ticket, delegates policy lookup, drafts the reply, and proposes external sends.",
+  "allowed_tool_ids": [
+    "case-tools.lookup_ticket",
+    "case-tools.write_note",
+    "case-tools.send_reply"
+  ],
+  "may_delegate": true,
+  "max_depth": 2,
+  "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["case_id", "ticket_id"],
+    "properties": {
+      "case_id": {"type": "string", "pattern": "^case_[a-z0-9]+$"},
+      "ticket_id": {"type": "string", "pattern": "^TCK-[0-9]{4}-[0-9]{2}$"},
+      "requested_outcome": {"type": "string", "enum": ["draft_reply", "triage_only"]}
+    }
+  },
+  "result_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["reply_draft", "artifact_ids", "partial"],
+    "properties": {
+      "reply_draft": {"type": "string"},
+      "artifact_ids": {"type": "array", "items": {"type": "string", "pattern": "^art_"}},
+      "partial": {"type": "boolean"}
+    }
+  },
+  "budget_defaults": {
+    "max_wall_ms": 300000,
+    "max_turns": 12,
+    "max_tool_calls": 10,
+    "max_child_runs": 1,
+    "max_cost_units": 40,
+    "max_output_bytes": 65536
+  },
+  "approval_policy": {
+    "case-tools.write_note": "per_call",
+    "case-tools.send_reply": "per_call"
+  },
+  "model_policy": "balanced-reasoning"
+}

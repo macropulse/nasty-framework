@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+# Local and editor artifacts
+.DS_Store
+.env
+.env.*
+*.swp
+.idea/
+.vscode/

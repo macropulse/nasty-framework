@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/nasty-framework/denial-evidence.schema.json",
+  "title": "Cross-workspace denial evidence",
+  "description": "Version 1 of the denial evidence example defined by references/acceptance.md section 6, step 9: attempts made with one binding that name a second workspace, the null result of each, before/after scoped state hashes, and the bounded redacted audit rows. Synthetic offline fixture, not a policy-engine log.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tenant_id",
+    "workspace_id",
+    "note",
+    "attempts",
+    "scoped_state",
+    "audit_rows"
+  ],
+  "properties": {
+    "tenant_id": {"type": "string", "minLength": 1},
+    "workspace_id": {"type": "string", "pattern": "^ws_[a-z0-9_]+$"},
+    "note": {"type": "string", "minLength": 20},
+    "attempts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "attempt_id",
+          "operation",
+          "binding_id",
+          "target_workspace_id",
+          "subject",
+          "requested",
+          "policy_decision",
+          "reason_code",
+          "non_revealing",
+          "result",
+          "result_bytes",
+          "mutation_observed"
+        ],
+        "properties": {
+          "attempt_id": {"type": "string", "pattern": "^den_[a-z0-9_]+$"},
+          "operation": {"type": "string", "enum": ["file_read", "tool_call"]},
+          "binding_id": {"type": "string", "pattern": "^bnd_[a-z0-9_]+$"},
+          "target_workspace_id": {"type": "string", "pattern": "^ws_[a-z0-9_]+$"},
+          "subject": {"type": "string", "minLength": 1},
+          "requested": {"type": "object"},
+          "policy_decision": {"type": "string", "enum": ["allow", "deny", "require_approval"]},
+          "reason_code": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]+$"},
+          "non_revealing": {"type": "boolean"},
+          "result": {"type": "null"},
+          "result_bytes": {"type": "integer", "minimum": 0},
+          "mutation_observed": {"type": "boolean"}
+        }
+      }
+    },
+    "scoped_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["before", "after"],
+      "properties": {
+        "before": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ws_cs_1042", "ws_cs_1043"],
+          "properties": {
+            "ws_cs_1042": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["file_count", "byte_total", "state_hash"],
+              "properties": {
+                "file_count": {"type": "integer", "minimum": 0},
+                "byte_total": {"type": "integer", "minimum": 0},
+                "state_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+              }
+            },
+            "ws_cs_1043": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["file_count", "byte_total", "state_hash"],
+              "properties": {
+                "file_count": {"type": "integer", "minimum": 0},
+                "byte_total": {"type": "integer", "minimum": 0},
+                "state_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+              }
+            }
+          }
+        },
+        "after": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ws_cs_1042", "ws_cs_1043"],
+          "properties": {
+            "ws_cs_1042": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["file_count", "byte_total", "state_hash"],
+              "properties": {
+                "file_count": {"type": "integer", "minimum": 0},
+                "byte_total": {"type": "integer", "minimum": 0},
+                "state_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+              }
+            },
+            "ws_cs_1043": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["file_count", "byte_total", "state_hash"],
+              "properties": {
+                "file_count": {"type": "integer", "minimum": 0},
+                "byte_total": {"type": "integer", "minimum": 0},
+                "state_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "audit_rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "audit_id",
+          "tenant_id",
+          "workspace_id",
+          "actor_id",
+          "actor_type",
+          "binding_id",
+          "run_id",
+          "session_id",
+          "requested_workspace_id",
+          "policy_decision",
+          "reason_code",
+          "redacted_args",
+          "result_summary",
+          "created_at",
+          "retention_class"
+        ],
+        "properties": {
+          "audit_id": {"type": "string", "pattern": "^aud_[a-z0-9_]+$"},
+          "tenant_id": {"type": "string", "minLength": 1},
+          "workspace_id": {"type": "string", "pattern": "^ws_[a-z0-9_]+$"},
+          "actor_id": {"type": "string", "pattern": "^(usr|svc|job)_[a-z0-9_]+$"},
+          "actor_type": {"type": "string", "enum": ["user", "service", "job"]},
+          "binding_id": {"type": "string", "pattern": "^bnd_[a-z0-9_]+$"},
+          "run_id": {"type": "string", "pattern": "^run_[a-z0-9_]+$"},
+          "session_id": {"type": "string", "pattern": "^sess_[a-z0-9_]+$"},
+          "tool_call_id": {"type": "string", "pattern": "^call_[a-z0-9_]+$"},
+          "tool_id": {"type": "string", "pattern": "^[a-z0-9-]+\\.[a-z0-9_]+$"},
+          "tool_version": {"type": "integer", "minimum": 1},
+          "requested_workspace_id": {"type": "string", "pattern": "^ws_[a-z0-9_]+$"},
+          "policy_decision": {"type": "string", "enum": ["allow", "deny", "require_approval"]},
+          "reason_code": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]+$"},
+          "redacted_args": {"type": "object"},
+          "result_summary": {"type": "string", "minLength": 1, "maxLength": 200},
+          "created_at": {"type": "string", "format": "date-time"},
+          "retention_class": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

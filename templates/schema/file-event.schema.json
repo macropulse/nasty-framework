@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/nasty-framework/file-event.schema.json",
+  "title": "Workspace file change event",
+  "description": "Version 1 of the change event defined by references/storage-and-artifacts.md section 8. The event is a refresh hint: consumers re-read metadata and dedupe on event_id.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "tenant_id",
+    "workspace_id",
+    "seq",
+    "event_type",
+    "path",
+    "file_id",
+    "version_id",
+    "origin",
+    "created_at"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "pattern": "^evt_[a-z0-9_]+$"
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^ws_[a-z0-9_]+$"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Monotonic per workspace, not per file."
+    },
+    "event_type": {
+      "type": "string",
+      "enum": ["file.added", "file.changed", "file.deleted", "file.quarantined", "file.reconciled"]
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Workspace-relative, no leading slash."
+    },
+    "file_id": {
+      "type": "string",
+      "pattern": "^file_[a-z0-9_]+$"
+    },
+    "version_id": {
+      "type": "string",
+      "pattern": "^ver_[a-z0-9_]+$"
+    },
+    "origin": {
+      "type": "string",
+      "enum": ["tool", "upload", "native_write", "reconcile", "blueprint"]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

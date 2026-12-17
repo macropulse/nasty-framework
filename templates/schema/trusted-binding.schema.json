@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/nasty-framework/trusted-binding.schema.json",
+  "title": "Trusted binding record",
+  "description": "Version 1 of the binding record defined by references/workspaces-and-access.md section 3.1. The record is issued by the gateway and is the only accepted source of tenant, actor, workspace, session, run, role, and capability ceiling. A fixture that validates against this schema is synthetic documentation: it is not a credential and carries no signature or secret material.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "binding_id",
+    "tenant_id",
+    "actor_id",
+    "actor_type",
+    "workspace_id",
+    "session_id",
+    "run_id",
+    "run_mode",
+    "role",
+    "capability_ceiling",
+    "issued_at",
+    "expires_at",
+    "binding_status",
+    "issuer",
+    "fixture_note"
+  ],
+  "properties": {
+    "binding_id": {
+      "type": "string",
+      "pattern": "^bnd_[a-z0-9_]+$"
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actor_id": {
+      "type": "string",
+      "pattern": "^(usr|svc|job)_[a-z0-9_]+$"
+    },
+    "actor_type": {
+      "type": "string",
+      "enum": ["user", "service", "job"]
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^ws_[a-z0-9_]+$"
+    },
+    "session_id": {
+      "type": "string",
+      "pattern": "^sess_[a-z0-9_]+$"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^run_[a-z0-9_]+$"
+    },
+    "parent_run_id": {
+      "type": "string",
+      "pattern": "^run_[a-z0-9_]+$",
+      "description": "Present on a child binding only; omitted on a root binding."
+    },
+    "run_mode": {
+      "type": "string",
+      "enum": ["interactive", "job", "delegated"]
+    },
+    "role": {
+      "type": "string",
+      "enum": ["owner", "editor", "viewer"]
+    },
+    "capability_ceiling": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+\\.[a-z0-9_]+$"
+      }
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "binding_status": {
+      "type": "string",
+      "enum": ["active", "expired", "revoked"]
+    },
+    "issuer": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Gateway identity that minted the binding, not a secret."
+    },
+    "signature_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Opaque reference to the signature the gateway verifies. The example never carries signature bytes."
+    },
+    "fixture_note": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 300
+    }
+  }
+}

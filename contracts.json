@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "framework_version": "1.5.1",
+  "compatibility_base": "1.5.0",
+  "capabilities": [
+    "workbench-ux",
+    "workspace-access",
+    "storage-artifacts",
+    "runtime-delegation",
+    "mcp-policy",
+    "context-extensions"
+  ],
+  "contracts": {
+    "artifact-envelope.v1": {
+      "schema": "templates/schema/artifact-envelope.schema.json",
+      "fixtures": [
+        "templates/case-workbench/artifacts/art_tickets_01.json",
+        "templates/fixtures/customer-support/artifacts/art_tickets_01.json"
+      ]
+    },
+    "file-event.v1": {
+      "schema": "templates/schema/file-event.schema.json",
+      "fixtures": [
+        "templates/case-workbench/events/evt_case01_1.json",
+        "templates/case-workbench/events/evt_case01_2.json",
+        "templates/case-workbench/events/evt_case01_3.json",
+        "templates/fixtures/customer-support/events/evt_case01_1.json",
+        "templates/fixtures/customer-support/events/evt_case01_2.json",
+        "templates/fixtures/customer-support/events/evt_case01_3.json"
+      ]
+    },
+    "trusted-binding.v1": {
+      "schema": "templates/schema/trusted-binding.schema.json",
+      "fixtures": [
+        "templates/case-workbench/binding.json",
+        "templates/fixtures/customer-support/binding.json"
+      ]
+    },
+    "denial-evidence-example.v1": {
+      "schema": "templates/schema/denial-evidence.schema.json",
+      "fixtures": [
+        "templates/case-workbench/denial-audit.json",
+        "templates/fixtures/customer-support/denial-audit.json"
+      ]
+    }
+  }
+}

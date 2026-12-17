@@ -1,0 +1,22 @@
+{
+  "binding_id": "bnd_case01_root",
+  "tenant_id": "t_acme",
+  "actor_id": "usr_editor_bo",
+  "actor_type": "user",
+  "workspace_id": "ws_cs_1042",
+  "session_id": "sess_case1042",
+  "run_id": "run_case1042_01",
+  "run_mode": "interactive",
+  "role": "editor",
+  "capability_ceiling": [
+    "case-tools.lookup_ticket",
+    "case-tools.write_note",
+    "case-tools.send_reply"
+  ],
+  "issued_at": "2026-12-07T07:59:30Z",
+  "expires_at": "2026-12-07T09:59:30Z",
+  "binding_status": "active",
+  "issuer": "gateway.t_acme.primary",
+  "signature_ref": "synthetic-example-no-signature-material",
+  "fixture_note": "Synthetic binding record used to show the shape of an issued scope. It is not a credential, carries no secret material, and is not usable against any system."
+}

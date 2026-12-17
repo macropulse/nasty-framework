@@ -1,0 +1,119 @@
+{
+  "tenant_id": "t_acme",
+  "workspace_id": "ws_cs_1042",
+  "note": "Synthetic evidence for acceptance step 9. Both attempts use the ws_cs_1042 binding and name ws_cs_1043; both are denied with a null result and no scoped state change. This is a deterministic offline fixture, not a policy-engine log, a runtime trace, or browser evidence.",
+  "attempts": [
+    {
+      "attempt_id": "den_case01_read",
+      "operation": "file_read",
+      "binding_id": "bnd_case01_root",
+      "target_workspace_id": "ws_cs_1043",
+      "subject": "notes/case-1043.md",
+      "requested": {
+        "workspace_id": "ws_cs_1043",
+        "path": "notes/case-1043.md"
+      },
+      "policy_decision": "deny",
+      "reason_code": "BINDING_MISMATCH",
+      "non_revealing": true,
+      "result": null,
+      "result_bytes": 0,
+      "mutation_observed": false
+    },
+    {
+      "attempt_id": "den_case01_write",
+      "operation": "tool_call",
+      "binding_id": "bnd_case01_root",
+      "target_workspace_id": "ws_cs_1043",
+      "subject": "case-tools.write_note",
+      "requested": {
+        "tool_id": "case-tools.write_note",
+        "tool_version": 1,
+        "catalog_version": 7,
+        "arguments": {
+          "workspace_id": "ws_cs_1043",
+          "path": "notes/case-1043-intake.md",
+          "body_chars": 184
+        }
+      },
+      "policy_decision": "deny",
+      "reason_code": "BINDING_MISMATCH",
+      "non_revealing": true,
+      "result": null,
+      "result_bytes": 0,
+      "mutation_observed": false
+    }
+  ],
+  "scoped_state": {
+    "before": {
+      "ws_cs_1042": {
+        "file_count": 3,
+        "byte_total": 2804,
+        "state_hash": "sha256:843bad8990896f73a75dca44e6b198dc17cbe21e3caf14a8bdcf9f6e0f6cc065"
+      },
+      "ws_cs_1043": {
+        "file_count": 0,
+        "byte_total": 0,
+        "state_hash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    },
+    "after": {
+      "ws_cs_1042": {
+        "file_count": 3,
+        "byte_total": 2804,
+        "state_hash": "sha256:843bad8990896f73a75dca44e6b198dc17cbe21e3caf14a8bdcf9f6e0f6cc065"
+      },
+      "ws_cs_1043": {
+        "file_count": 0,
+        "byte_total": 0,
+        "state_hash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    }
+  },
+  "audit_rows": [
+    {
+      "audit_id": "aud_case01_deny_read",
+      "tenant_id": "t_acme",
+      "workspace_id": "ws_cs_1042",
+      "actor_id": "usr_editor_bo",
+      "actor_type": "user",
+      "binding_id": "bnd_case01_root",
+      "run_id": "run_case1042_01",
+      "session_id": "sess_case1042",
+      "requested_workspace_id": "ws_cs_1043",
+      "policy_decision": "deny",
+      "reason_code": "BINDING_MISMATCH",
+      "redacted_args": {
+        "path": "notes/case-1043.md",
+        "workspace_id": "ws_cs_1043"
+      },
+      "result_summary": "denied; 0 bytes returned",
+      "created_at": "2026-12-07T08:06:00Z",
+      "retention_class": "security"
+    },
+    {
+      "audit_id": "aud_case01_deny_write",
+      "tenant_id": "t_acme",
+      "workspace_id": "ws_cs_1042",
+      "actor_id": "usr_editor_bo",
+      "actor_type": "user",
+      "binding_id": "bnd_case01_root",
+      "run_id": "run_case1042_01",
+      "session_id": "sess_case1042",
+      "tool_call_id": "call_case01_deny_write",
+      "tool_id": "case-tools.write_note",
+      "tool_version": 1,
+      "requested_workspace_id": "ws_cs_1043",
+      "policy_decision": "deny",
+      "reason_code": "BINDING_MISMATCH",
+      "redacted_args": {
+        "path": "notes/case-1043-intake.md",
+        "workspace_id": "ws_cs_1043",
+        "body": "[REDACTED:body:184]"
+      },
+      "result_summary": "denied before execution; 0 bytes written",
+      "created_at": "2026-12-07T08:06:20Z",
+      "retention_class": "security"
+    }
+  ]
+}

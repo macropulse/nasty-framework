@@ -1,0 +1,125 @@
+{
+  "tenant_id": "t_acme",
+  "workspace_id": "ws_cs_1042",
+  "session_id": "sess_case1042",
+  "note": "Live and replay projections of one synthetic run. Stable fields must match exactly; only delivery metadata may differ. `arguments` is fixture input, not part of the stored tool-call record.",
+  "stable_fields": [
+    "run_id",
+    "root_run_id",
+    "parent_run_id",
+    "worker_id",
+    "run_status",
+    "partial",
+    "child_run_ids",
+    "tool_call_id",
+    "tool_id",
+    "tool_version",
+    "catalog_version",
+    "arguments_hash",
+    "call_status",
+    "artifact_id",
+    "content_hash",
+    "as_of",
+    "artifact_status",
+    "last_seen_event_id",
+    "last_seen_seq"
+  ],
+  "live": {
+    "delivery_mode": "live",
+    "run": {
+      "run_id": "run_case1042_01",
+      "root_run_id": "run_case1042_01",
+      "parent_run_id": null,
+      "worker_id": "support.coordinator",
+      "run_status": "completed",
+      "partial": false,
+      "child_run_ids": [
+        "run_case1042_01_c1"
+      ]
+    },
+    "child_runs": [
+      {
+        "run_id": "run_case1042_01_c1",
+        "parent_run_id": "run_case1042_01",
+        "root_run_id": "run_case1042_01",
+        "worker_id": "support.policy_lookup",
+        "run_status": "completed"
+      }
+    ],
+    "tool_calls": [
+      {
+        "tool_call_id": "call_case01_c1",
+        "run_id": "run_case1042_01_c1",
+        "tool_id": "case-tools.lookup_ticket",
+        "tool_version": 1,
+        "catalog_version": 7,
+        "arguments": {
+          "ticket_id": "TCK-1042-04",
+          "question": "Which refund window applies?"
+        },
+        "arguments_hash": "sha256:7fb570c8ea095497660e8ec8272bcf7c0d37d38cf56cfd2cf6c24b1267d9ed1b",
+        "call_status": "succeeded",
+        "result_ref": "result_policy_lookup_01"
+      }
+    ],
+    "artifacts": [
+      {
+        "artifact_id": "art_tickets_01",
+        "content_hash": "sha256:f80c58b0aacb168ef71bf9736a6b249efd919a99c023d71677155ee93322d22d",
+        "as_of": "2026-12-07T08:00:00Z",
+        "artifact_status": "final"
+      }
+    ],
+    "last_seen_event_id": "evt_case01_3",
+    "last_seen_seq": 3
+  },
+  "replay": {
+    "delivery_mode": "replay",
+    "run": {
+      "run_id": "run_case1042_01",
+      "root_run_id": "run_case1042_01",
+      "parent_run_id": null,
+      "worker_id": "support.coordinator",
+      "run_status": "completed",
+      "partial": false,
+      "child_run_ids": [
+        "run_case1042_01_c1"
+      ]
+    },
+    "child_runs": [
+      {
+        "run_id": "run_case1042_01_c1",
+        "parent_run_id": "run_case1042_01",
+        "root_run_id": "run_case1042_01",
+        "worker_id": "support.policy_lookup",
+        "run_status": "completed"
+      }
+    ],
+    "tool_calls": [
+      {
+        "tool_call_id": "call_case01_c1",
+        "run_id": "run_case1042_01_c1",
+        "tool_id": "case-tools.lookup_ticket",
+        "tool_version": 1,
+        "catalog_version": 7,
+        "arguments": {
+          "ticket_id": "TCK-1042-04",
+          "question": "Which refund window applies?"
+        },
+        "arguments_hash": "sha256:7fb570c8ea095497660e8ec8272bcf7c0d37d38cf56cfd2cf6c24b1267d9ed1b",
+        "call_status": "succeeded",
+        "result_ref": "result_policy_lookup_01"
+      }
+    ],
+    "artifacts": [
+      {
+        "artifact_id": "art_tickets_01",
+        "content_hash": "sha256:f80c58b0aacb168ef71bf9736a6b249efd919a99c023d71677155ee93322d22d",
+        "as_of": "2026-12-07T08:00:00Z",
+        "artifact_status": "final"
+      }
+    ],
+    "last_seen_event_id": "evt_case01_3",
+    "last_seen_seq": 3
+  }
+}

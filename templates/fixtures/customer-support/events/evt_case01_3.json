@@ -1,0 +1,12 @@
+{
+  "event_id": "evt_case01_3",
+  "tenant_id": "t_acme",
+  "workspace_id": "ws_cs_1042",
+  "seq": 3,
+  "event_type": "file.added",
+  "path": "notes/support-case-reply.md",
+  "file_id": "file_case01_reply",
+  "version_id": "ver_case01_reply_1",
+  "origin": "tool",
+  "created_at": "2026-12-07T08:04:11Z"
+}

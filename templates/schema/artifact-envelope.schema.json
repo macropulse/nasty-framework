@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/nasty-framework/artifact-envelope.schema.json",
+  "title": "Artifact envelope",
+  "description": "Version 1 of the typed artifact envelope defined by references/storage-and-artifacts.md section 6. Payload shape is per artifact_type and pinned by schema_version. Artifacts are data, never executable code.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_id",
+    "artifact_type",
+    "schema_version",
+    "source",
+    "as_of",
+    "content_hash",
+    "created_at",
+    "artifact_status",
+    "run_id",
+    "session_id",
+    "payload"
+  ],
+  "properties": {
+    "artifact_id": {
+      "type": "string",
+      "pattern": "^art_[a-z0-9_]+$",
+      "description": "Stable identity, minted server-side, identical in live and replay."
+    },
+    "artifact_type": {
+      "type": "string",
+      "enum": ["text", "table", "chart", "file_link", "proposal"]
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Monotonic per artifact_type; an unknown value degrades to text plus download."
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "Human-readable provenance label, not a secret and not a credential."
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Observation time of the underlying data, distinct from created_at."
+    },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "Hash of the canonical payload bytes."
+    },
+    "file_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file_id", "version_id", "path"],
+      "properties": {
+        "file_id": {"type": "string", "pattern": "^file_[a-z0-9_]+$"},
+        "version_id": {"type": "string", "pattern": "^ver_[a-z0-9_]+$"},
+        "path": {"type": "string", "minLength": 1}
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "artifact_status": {
+      "type": "string",
+      "enum": ["draft", "final", "superseded", "unavailable"]
+    },
+    "supersedes_artifact_id": {
+      "type": "string",
+      "pattern": "^art_[a-z0-9_]+$"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^run_[a-z0-9_]+$"
+    },
+    "session_id": {
+      "type": "string",
+      "pattern": "^sess_[a-z0-9_]+$"
+    },
+    "payload": {
+      "type": "object",
+      "description": "Type-specific body. Table payloads carry columns and rows; the renderer reads this, never a second fetch."
+    }
+  }
+}

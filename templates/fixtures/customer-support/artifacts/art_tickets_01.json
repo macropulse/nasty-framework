@@ -1,0 +1,87 @@
+{
+  "artifact_id": "art_tickets_01",
+  "artifact_type": "table",
+  "schema_version": 1,
+  "title": "Customer Support Case tickets",
+  "source": "case-tickets-export",
+  "as_of": "2026-12-07T08:00:00Z",
+  "content_hash": "sha256:f80c58b0aacb168ef71bf9736a6b249efd919a99c023d71677155ee93322d22d",
+  "file_ref": {
+    "file_id": "file_case01_csv",
+    "version_id": "ver_case01_csv_1",
+    "path": "exports/tickets.csv"
+  },
+  "created_at": "2026-12-07T08:00:05Z",
+  "artifact_status": "final",
+  "run_id": "run_case1042_01",
+  "session_id": "sess_case1042",
+  "payload": {
+    "columns": [
+      {
+        "key": "ticket_id",
+        "label": "Ticket",
+        "type": "string"
+      },
+      {
+        "key": "subject",
+        "label": "Subject",
+        "type": "string"
+      },
+      {
+        "key": "queue",
+        "label": "Queue",
+        "type": "string"
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "type": "string"
+      },
+      {
+        "key": "age_hours",
+        "label": "Age (h)",
+        "type": "integer"
+      },
+      {
+        "key": "refund_window_days",
+        "label": "Refund window (days)",
+        "type": "integer"
+      }
+    ],
+    "rows": [
+      {
+        "ticket_id": "TCK-1042-01",
+        "subject": "Duplicate charge on annual plan",
+        "queue": "Billing",
+        "status": "open",
+        "age_hours": 19,
+        "refund_window_days": 30
+      },
+      {
+        "ticket_id": "TCK-1042-02",
+        "subject": "Invoice address change",
+        "queue": "Billing",
+        "status": "open",
+        "age_hours": 44,
+        "refund_window_days": 30
+      },
+      {
+        "ticket_id": "TCK-1042-03",
+        "subject": "Seat count mismatch after upgrade",
+        "queue": "Onboarding",
+        "status": "waiting_customer",
+        "age_hours": 7,
+        "refund_window_days": 30
+      },
+      {
+        "ticket_id": "TCK-1042-04",
+        "subject": "Refund request for duplicate charge",
+        "queue": "Billing",
+        "status": "escalated",
+        "age_hours": 52,
+        "refund_window_days": 30
+      }
+    ],
+    "notes": "4 of 4 rows from exports/tickets.csv; synthetic data; no truncation."
+  }
+}

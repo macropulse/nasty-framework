@@ -1,0 +1,5 @@
+ticket_id,subject,queue,status,age_hours,refund_window_days
+TCK-1042-01,Duplicate charge on annual plan,Billing,open,19,30
+TCK-1042-02,Invoice address change,Billing,open,44,30
+TCK-1042-03,Seat count mismatch after upgrade,Onboarding,waiting_customer,7,30
+TCK-1042-04,Refund request for duplicate charge,Billing,escalated,52,30

@@ -1,0 +1,5 @@
+{
+  "policy_ref": "refund-window-v3#2.1",
+  "refund_window_days": 30,
+  "artifact_ids": []
+}

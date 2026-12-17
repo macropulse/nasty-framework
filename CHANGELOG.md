@@ -1,0 +1,52 @@
+# Release notes
+
+## 1.5.1
+
+- Add MIT license, security policy, contribution guide and local-artifact ignores for public distribution.
+- Replace internal showcase screenshots with synthetic reference-example screenshots and remove internal host, workspace and account data.
+- Rewrite the quick start around plain-language agent prompts; maintainer commands now live in CONTRIBUTING.md.
+- Clarify that named harnesses in worked examples are illustrative candidate stacks.
+
+## 1.5.0
+
+- Require architecture tabs to include a labelled architecture diagram naming clients, API, database, file storage, agent harness/runtime, tool gateway and model-provider boundary with read/write and trust-boundary direction.
+- Add an interview progress cue to the startup wizard so the owner sees a rough question count and remaining estimate on every turn.
+- Update the Property AI and Clinic Referrals proposal examples with concrete recommended-stack diagrams: React + TypeScript, FastAPI, PostgreSQL 16, encrypted object storage, a named agent runtime harness and an approved model-provider boundary.
+
+## 1.4.0
+
+- Adopt explicit design-review filenames: `<slug>-proposal-vNN.html` and `<slug>-mockup-vNN.html`, and update the Property AI example links.
+- Rename the customer-support fixture pack to `templates/fixtures/customer-support/` and replace the opaque Case 1042 label with Customer Support Case while keeping machine fixture IDs stable and preserving the original v1.3.0 fixture paths as immutable compatibility copies.
+- Add a domain-diverse Clinic Referrals design-review example and an examples index with anti-overfitting guidance.
+- Generalize the package tests to verify both English proposal/mockup pairs and the examples index.
+
+## 1.3.0
+
+- Guide owners through discovery, brief confirmation and separate design and implementation decisions.
+- Add proposal and plan templates with one source for phase status, task dependencies and acceptance evidence.
+
+- After brief confirmation, deliver a tabbed HTML proposal with integrated tracking and a matching interactive mockup. Include a synthetic Property AI example and a fixture parity check.
+
+## 1.2.0
+
+- Define the 3-tier responsive shell across phone (`< 600px` hamburger sidebar, tab pill + sheet, bottom drawer with keyboard lifting), tablet/foldable (`600–1023px` hamburger sidebar, horizontal tabs strip, right-edge rail + width-capped dock), and desktop (`>= 1024px`).
+- Specify `100dvh` viewport containment and container-local transcript scrolling so opening or streaming in the Agent Terminal never scrolls the top bar or tabs strip out of view.
+- Consolidate Agent Terminal chrome to one non-wrapping header row, embed workspace/environment scope controls inside the composer input box, remove duplicate open-terminal buttons from the tabs strip, and group the model picker by provider and routing tier.
+- Require external runtime configurations to explicitly declare every dispatched agent/worker identifier and pin operator provider allow-lists and default models ahead of built-in defaults. No schema changes.
+
+## 1.1.1
+
+- Make the desktop Agent Terminal → mobile bottom drawer behavior explicit in the skill and its acceptance checks. No schema changes.
+- Document canonical checkout discovery without duplicating the skill.
+
+## 1.1.0
+
+- Add consumer lockfiles, read-only upgrade plans, and GitHub Actions compatibility checks.
+- Keep all four published v1 contracts and six historical validation fixtures intact.
+- No application code or stored data migration is needed to adopt the tooling.
+
+## 1.0.0
+
+- Initial portable skill, reference contracts, synthetic workbench fixtures, and offline package checker.
+- Baseline contract IDs: `artifact-envelope.v1`, `file-event.v1`, `trusted-binding.v1`, and `denial-evidence-example.v1`.
+- The denial-evidence schema is specific to the shipped example. This baseline does not claim live runtime or adapter compatibility.

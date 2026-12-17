@@ -1,0 +1,94 @@
+{
+  "tenant_id": "t_acme",
+  "workspace_id": "ws_cs_1042",
+  "second_workspace_id": "ws_cs_1043",
+  "note": "Synthetic fixture manifest. Hashes are over the bytes in this directory; the artifact hash is over its canonical payload JSON (sorted keys, compact separators, UTF-8). File entries record the acting actor and binding that produced the committed version.",
+  "actors": [
+    {
+      "actor_id": "usr_owner_ana",
+      "actor_type": "user",
+      "role": "owner",
+      "tenant_id": "t_acme",
+      "workspace_id": "ws_cs_1042"
+    },
+    {
+      "actor_id": "usr_editor_bo",
+      "actor_type": "user",
+      "role": "editor",
+      "tenant_id": "t_acme",
+      "workspace_id": "ws_cs_1042"
+    },
+    {
+      "actor_id": "usr_viewer_cy",
+      "actor_type": "user",
+      "role": "viewer",
+      "tenant_id": "t_acme",
+      "workspace_id": "ws_cs_1042"
+    },
+    {
+      "actor_id": "usr_owner_dee",
+      "actor_type": "user",
+      "role": "owner",
+      "tenant_id": "t_acme",
+      "workspace_id": "ws_cs_1043"
+    },
+    {
+      "actor_id": "usr_other_zed",
+      "actor_type": "user",
+      "role": "owner",
+      "tenant_id": "t_other",
+      "workspace_id": "ws_other_9"
+    }
+  ],
+  "files": [
+    {
+      "path": "notes/case-1042.md",
+      "file_id": "file_case01_note",
+      "version_id": "ver_case01_note_1",
+      "content_hash": "sha256:8c9664d4bf074452617f70de92534d6388af94b856fd4a15eaf026feea9a2959",
+      "size_bytes": 1709,
+      "file_state": "committed",
+      "origin": "upload",
+      "actor_id": "usr_editor_bo",
+      "binding_id": "bnd_case01_root"
+    },
+    {
+      "path": "notes/case-1042-reply.md",
+      "file_id": "file_case01_reply",
+      "version_id": "ver_case01_reply_1",
+      "content_hash": "sha256:881090f148d054b9c2a93177bcde12734aa5242bb6e8eb46f721e86942109aa4",
+      "size_bytes": 743,
+      "file_state": "committed",
+      "origin": "tool",
+      "actor_id": "usr_editor_bo",
+      "binding_id": "bnd_case01_root"
+    },
+    {
+      "path": "exports/tickets.csv",
+      "file_id": "file_case01_csv",
+      "version_id": "ver_case01_csv_1",
+      "content_hash": "sha256:7d2949b7c8b1ece2079f7dc61a1fddacf7a76d986ef799ec76090147c2d3ef04",
+      "size_bytes": 328,
+      "file_state": "committed",
+      "origin": "upload",
+      "actor_id": "usr_editor_bo",
+      "binding_id": "bnd_case01_root"
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact_id": "art_tickets_01",
+      "example_path": "artifacts/art_tickets_01.json",
+      "backing_file_id": "file_case01_csv",
+      "backing_version_id": "ver_case01_csv_1",
+      "content_hash": "sha256:f80c58b0aacb168ef71bf9736a6b249efd919a99c023d71677155ee93322d22d",
+      "as_of": "2026-12-07T08:00:00Z",
+      "artifact_status": "final"
+    }
+  ],
+  "event_ids": [
+    "evt_case01_1",
+    "evt_case01_2",
+    "evt_case01_3"
+  ]
+}
