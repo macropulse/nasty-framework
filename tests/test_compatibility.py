@@ -175,6 +175,18 @@ class CompatibilityTests(unittest.TestCase):
         self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
         self.assertIn('newest released ancestor: v1.0.0', p.stderr)
 
+    def test_ci_allows_initial_release_without_ancestor(self):
+        from os import environ
+        root = self.snapshot('initial', '1.5.1', None)
+        self.git(root, 'init', '-b', 'main')
+        self.git(root, 'add', '.')
+        self.git(root, '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', 'initial')
+        env = {k: v for k, v in environ.items() if k not in {'PR_BASE', 'GITHUB_REF'}}
+        command = [sys.executable, '-B', str(ROOT / 'scripts/check_release.py'), '--candidate', str(root)]
+        p = subprocess.run(command, env=env, text=True, capture_output=True)
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertIn('Initial 1.5.1 baseline; no previous release to compare.', p.stdout)
+
     def test_plan_preserves_adoption_scope_and_refuses_outdated_pin(self):
         self.tagged(self.old, '1.0.0')
         new_commit = self.tagged(self.new, '1.1.0')

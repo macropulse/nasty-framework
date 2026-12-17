@@ -6,6 +6,7 @@
 - Replace internal showcase screenshots with synthetic reference-example screenshots and remove internal host, workspace and account data.
 - Rewrite the quick start around plain-language agent prompts; maintainer commands now live in CONTRIBUTING.md.
 - Clarify that named harnesses in worked examples are illustrative candidate stacks.
+- Treat the first public snapshot as the v1.5.1 baseline with no released ancestor.
 
 ## 1.5.0
 

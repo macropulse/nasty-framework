@@ -93,7 +93,7 @@ def release_pin(root):
     origin = git(root, 'config', '--get', 'remote.origin.url').removesuffix('.git').rstrip('/')
     demand(origin.lower() in {REPOSITORY.lower(), 'git@github.com:macropulse/nasty-framework',
                              'ssh://git@github.com/macropulse/nasty-framework'},
-           'framework origin must be the canonical private GitHub repository')
+           'framework origin must be the canonical GitHub repository')
     data = manifest(root)
     paths = ['SKILL.md', 'contracts.json', 'CHANGELOG.md']
     for entry in data['contracts'].values():

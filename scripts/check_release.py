@@ -37,9 +37,9 @@ def main():
             else:
                 demand(tag == 'v' + release, 'checkout version disagrees with a release tag on HEAD')
         if not prior:
-            demand(release == '1.0.0' and data['compatibility_base'] is None,
-                   'only the initial 1.0.0 baseline may run without a released ancestor')
-            print('Initial 1.0.0 baseline; no previous release to compare.')
+            demand(data['compatibility_base'] is None,
+                   'initial release without a released ancestor must set compatibility_base to null')
+            print(f'Initial {release} baseline; no previous release to compare.')
             return 0
         base_tag = max(prior, key=lambda tag: version(tag[1:]))
         demand(data['compatibility_base'] == base_tag[1:], f'compatibility_base must match newest released ancestor: {base_tag}')
