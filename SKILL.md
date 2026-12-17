@@ -1,7 +1,7 @@
 ---
 name: nasty-framework
 description: "Use when designing an agent workspace or workbench."
-version: 1.5.1
+version: 1.5.2
 license: MIT
 ---
 

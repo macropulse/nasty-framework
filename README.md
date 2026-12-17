@@ -58,7 +58,25 @@ Building an AI-assisted portal or workbench looks easy until you ship past a cha
 
 ---
 
-## Showcase: synthetic reference workbenches
+## Real product showcases
+
+These are real products built with the Nasty Framework. They use the same workspace-scoped shell and assistant interaction contracts as the reference examples below.
+
+### Foxly Invest — financial research and portfolio workbench
+
+Market, macro and industry-chain research with a persistent, scope-aware AI research terminal.
+
+![Foxly Invest workbench](docs/showcase/foxly-invest.png)
+
+### CodexBazi — consumer metaphysics analysis portal
+
+Structured BaZi chart analysis with a docked AI interpretation terminal and mobile pull-to-snap assistant drawer.
+
+![CodexBazi workbench](docs/showcase/codex-bazi.png)
+
+---
+
+## Reference examples: synthetic workbenches
 
 Two complete reference examples ship with offline proposals and interactive mockups. Both use synthetic records only — no real tenants, patients, credentials or infrastructure data.
 

@@ -1,5 +1,10 @@
 # Release notes
 
+## 1.5.2
+
+- Add two real product screenshots to the public README as showcases.
+- Keep the synthetic Property AI and Clinic Referrals examples as the normative reference workbenches.
+
 ## 1.5.1
 
 - Add MIT license, security policy, contribution guide and local-artifact ignores for public distribution.
