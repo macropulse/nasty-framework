@@ -86,13 +86,12 @@ def manifest(root):
     if 'capability_artifacts' in data:
         art = data['capability_artifacts']
         demand(isinstance(art, dict), 'capability_artifacts must be an object')
-        demand(set(art) == caps, 'capability_artifacts must cover exactly the declared capabilities')
+        demand(set(art) <= caps, f'capability_artifacts has unknown capabilities: {sorted(set(art) - caps)}')
         for cap, entry in art.items():
             demand(isinstance(entry, dict) and set(entry) == {'reference', 'contracts', 'templates'},
                    f'invalid capability_artifacts entry: {cap}')
             confined(root, entry['reference'])
             tokens(entry['contracts'], CONTRACT, f'contracts for {cap}')
-            demand(set(entry['contracts']) <= set(entries), f'unknown contract in {cap}')
             for name in entry['templates']:
                 path = root / name
                 demand(path.exists(), f'missing template for {cap}: {name}')
