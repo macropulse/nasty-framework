@@ -1,6 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://example.invalid/nasty-framework/context-chip.schema.json",
+  "x-reference": "references/explicit-context.md",
+  "x-capability": "explicit-context",
   "title": "Explicit composer context chip",
   "description": "Version 1 of the explicit-context chip defined by references/explicit-context.md. A chip is a typed, removable reference attached to a composer turn; it never carries authority by itself and is resolved server-side on send.",
   "type": "object",

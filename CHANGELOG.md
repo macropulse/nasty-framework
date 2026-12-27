@@ -6,6 +6,7 @@
 - `explicit-context` specifies the framed composer with removable context chips, the pending-slot context bus (a context pushed while the composer host is unmounted lands exactly once on next mount), and the signals-vs-episodes separation rule.
 - `episode-timeline` specifies the ordered event projection with at most "add as context" and "open" per row and a fixed status vocabulary.
 - Extend `workbench-ux` with the agent-console section rule (sections live in the rail header, never a stacked second strip), the compact mobile/tablet control recipe, and the live-tail scroll / read-receipt behaviour as checkable invariants.
+- Add a `capability_artifacts` manifest to `contracts.json` (capability → reference/contracts/templates) plus `shared_artifacts`; `scripts/gen_capability_index.py` injects a generated artefact header into every referenced chapter and writes a root `INDEX.md`; `check_package.py` now fails on orphan templates, header drift and unresolved schema back-links.
 
 ## 1.5.2
 

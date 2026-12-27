@@ -57,13 +57,16 @@ def confined(root, name):
 
 def manifest(root):
     data = load(root / 'contracts.json')
-    demand(isinstance(data, dict) and data.keys() == {'format', 'framework_version', 'compatibility_base', 'capabilities', 'contracts'} and type(data['format']) is int and data['format'] == 1, 'invalid contracts manifest')
+    base_keys = {'format', 'framework_version', 'compatibility_base', 'capabilities', 'contracts'}
+    optional_keys = {'capability_artifacts', 'shared_artifacts'}
+    demand(isinstance(data, dict) and base_keys <= set(data) <= base_keys | optional_keys
+           and type(data['format']) is int and data['format'] == 1, 'invalid contracts manifest')
     release = data['framework_version']
     current = version(release)
     base = data['compatibility_base']
     if base is not None:
         demand(version(base) < current, 'compatibility base must be older than the release')
-    tokens(data['capabilities'], NAME, 'capabilities')
+    caps = tokens(data['capabilities'], NAME, 'capabilities')
     skill = (root / 'SKILL.md').read_text(encoding='utf-8').split('---', 2)
     demand(len(skill) == 3 and re.findall(r'^version: ([^\s]+)$', skill[1], re.M) == [release], 'SKILL.md version does not match contracts.json')
     notes = (root / 'CHANGELOG.md').read_text(encoding='utf-8')
@@ -78,6 +81,24 @@ def manifest(root):
         tokens(entry['fixtures'], r'[^\s]+', f'fixture paths for {contract}')
         for name in entry['fixtures']:
             confined(root, name)
+    # Optional capability->artefact manifest (v1.6.0+). When present it must be
+    # complete (every declared capability has an entry) and its paths must exist.
+    if 'capability_artifacts' in data:
+        art = data['capability_artifacts']
+        demand(isinstance(art, dict), 'capability_artifacts must be an object')
+        demand(set(art) == caps, 'capability_artifacts must cover exactly the declared capabilities')
+        for cap, entry in art.items():
+            demand(isinstance(entry, dict) and set(entry) == {'reference', 'contracts', 'templates'},
+                   f'invalid capability_artifacts entry: {cap}')
+            confined(root, entry['reference'])
+            tokens(entry['contracts'], CONTRACT, f'contracts for {cap}')
+            demand(set(entry['contracts']) <= set(entries), f'unknown contract in {cap}')
+            for name in entry['templates']:
+                path = root / name
+                demand(path.exists(), f'missing template for {cap}: {name}')
+        if 'shared_artifacts' in data:
+            for name in data['shared_artifacts']:
+                demand((root / name).exists(), f'missing shared artifact: {name}')
     return data
 
 

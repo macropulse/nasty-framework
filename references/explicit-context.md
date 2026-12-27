@@ -1,5 +1,9 @@
 # Explicit Context (optional capability: `explicit-context`)
 
+<!-- nasty-artefacts begin (generated; do not edit) -->
+> **Artefacts:** contracts: context-chip.v1 · templates: templates/wireframes/agent-context-timeline.html
+<!-- nasty-artefacts end -->
+
 Adopt this capability when your agent console needs the operator to point the
 assistant at a specific episode, alert, file or entity **without** filtering the
 whole transcript. It is optional: a product whose chat is the only surface does

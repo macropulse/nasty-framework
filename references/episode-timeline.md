@@ -1,5 +1,9 @@
 # Episode Timeline (optional capability: `episode-timeline`)
 
+<!-- nasty-artefacts begin (generated; do not edit) -->
+> **Artefacts:** contracts: timeline-event.v1 · templates: templates/wireframes/agent-context-timeline.html
+<!-- nasty-artefacts end -->
+
 Adopt this capability when your product tracks **investigated episodes** (or any
 ordered event history) that the operator may want to pull into the assistant as
 context. It is optional and pairs with `explicit-context`; a product with no

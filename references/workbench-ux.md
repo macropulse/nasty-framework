@@ -1,5 +1,9 @@
 # Workbench UX
 
+<!-- nasty-artefacts begin (generated; do not edit) -->
+> **Artefacts:** contracts: — · templates: templates/wireframes/shell-3tier.html, templates/ui-invariants.spec.ts
+<!-- nasty-artefacts end -->
+
 **Status:** reference contract for the Nasty Framework skill. It defines behavior to implement
 and test. It is not evidence that any runtime implements it, and it is not a design-system port.
 

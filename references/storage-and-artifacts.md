@@ -1,5 +1,9 @@
 # Storage and artifacts
 
+<!-- nasty-artefacts begin (generated; do not edit) -->
+> **Artefacts:** contracts: artifact-envelope.v1, file-event.v1 · templates: —
+<!-- nasty-artefacts end -->
+
 **Status:** reference contract for the Nasty Framework skill. It defines behavior to implement
 and test. It is not evidence that any runtime implements it.
 

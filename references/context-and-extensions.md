@@ -1,5 +1,9 @@
 # Context and extensions
 
+<!-- nasty-artefacts begin (generated; do not edit) -->
+> **Artefacts:** contracts: — · templates: —
+<!-- nasty-artefacts end -->
+
 **Status:** reference contract for the Nasty Framework skill. It defines behavior to implement
 and test. It is not evidence that any runtime implements it.
 

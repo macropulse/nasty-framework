@@ -825,6 +825,85 @@ def check_tables() -> None:
     check("Markdown tables well-formed", not bad, "; ".join(bad[:5]))
 
 
+# ---------------------------------------------------------------- modularization
+BEGIN = "<!-- nasty-artefacts begin (generated; do not edit) -->"
+END = "<!-- nasty-artefacts end -->"
+
+
+def _header_line(entry) -> str:
+    contracts = ", ".join(entry.get("contracts") or []) or "—"
+    templates = ", ".join(entry.get("templates") or []) or "—"
+    return f"> **Artefacts:** contracts: {contracts} · templates: {templates}"
+
+
+def check_modularization() -> None:
+    data = json.loads(read(ROOT / "contracts.json"))
+    art = data.get("capability_artifacts", {})
+    caps = set(data["capabilities"])
+    check("capability_artifacts covers every capability", set(art) == caps,
+          f"missing: {sorted(caps - set(art))} extra: {sorted(set(art) - caps)}")
+
+    # Reference headers exist and are in sync with the manifest (drift = fail).
+    drift, missing = [], []
+    for cap, entry in sorted(art.items()):
+        ref = ROOT / entry["reference"]
+        if not ref.exists():
+            missing.append(entry["reference"])
+            continue
+        text = read(ref)
+        if BEGIN not in text or END not in text:
+            missing.append(entry["reference"])
+            continue
+        block = text.split(BEGIN, 1)[1].split(END, 1)[0].strip()
+        if block != _header_line(entry):
+            drift.append(entry["reference"])
+    check("reference artefact headers in sync", not drift and not missing,
+          f"drift: {drift} missing: {missing}")
+
+    # Orphan check: every template file must be claimed by a contract, a
+    # capability's templates, or a shared artifact (file or directory prefix).
+    covered: set[str] = set()
+    for entry in data["contracts"].values():
+        covered.add(entry["schema"])
+        covered.update(entry["fixtures"])
+    for entry in art.values():
+        covered.update(entry["templates"])
+    shared = data.get("shared_artifacts", [])
+
+    def is_covered(rel: str) -> bool:
+        if rel in covered:
+            return True
+        for s in shared:
+            if rel == s or rel.startswith(s.rstrip("/") + "/"):
+                return True
+        return False
+
+    orphans = []
+    for path in sorted((ROOT / "templates").rglob("*")):
+        if path.is_file():
+            rel = str(path.relative_to(ROOT))
+            if not is_covered(rel):
+                orphans.append(rel)
+    check("no orphan template files", not orphans, "; ".join(orphans[:8]))
+
+    # Back-links: a schema declaring x-capability must name a real capability
+    # and that capability must list the schema's contract.
+    schema_to_contract = {e["schema"]: cid for cid, e in data["contracts"].items()}
+    bad_links = []
+    for schema in sorted(SCHEMA_DIR.glob("*.json")):
+        obj = json.loads(read(schema))
+        cap = obj.get("x-capability")
+        if cap is None:
+            continue
+        rel = str(schema.relative_to(ROOT))
+        cid = schema_to_contract.get(rel)
+        entry = art.get(cap)
+        ok = entry is not None and cid is not None and cid in (entry.get("contracts") or [])
+        if not ok:
+            bad_links.append(rel)
+    check("schema back-links resolve", not bad_links, "; ".join(bad_links))
+
+
 # ---------------------------------------------------------------- main
 def main() -> int:
     print("nasty-framework package check")
@@ -845,6 +924,7 @@ def main() -> int:
     check_slice_identities(docs)
     check_text_hygiene()
     check_tables()
+    check_modularization()
 
     for line in PASS:
         print(line)
