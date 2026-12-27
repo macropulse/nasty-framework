@@ -1,14 +1,16 @@
 {
   "format": 1,
-  "framework_version": "1.5.2",
-  "compatibility_base": "1.5.1",
+  "framework_version": "1.6.0",
+  "compatibility_base": "1.5.2",
   "capabilities": [
     "workbench-ux",
     "workspace-access",
     "storage-artifacts",
     "runtime-delegation",
     "mcp-policy",
-    "context-extensions"
+    "context-extensions",
+    "explicit-context",
+    "episode-timeline"
   ],
   "contracts": {
     "artifact-envelope.v1": {
@@ -42,6 +44,77 @@
         "templates/case-workbench/denial-audit.json",
         "templates/fixtures/customer-support/denial-audit.json"
       ]
+    },
+    "context-chip.v1": {
+      "schema": "templates/schema/context-chip.schema.json",
+      "fixtures": [
+        "templates/fixtures/customer-support/context/chip_case01_inc.json",
+        "templates/fixtures/customer-support/context/chip_case01_manual.json"
+      ]
+    },
+    "timeline-event.v1": {
+      "schema": "templates/schema/timeline-event.schema.json",
+      "fixtures": [
+        "templates/fixtures/customer-support/timeline/tle_case01_firing.json",
+        "templates/fixtures/customer-support/timeline/tle_case01_resolved.json"
+      ]
     }
-  }
+  },
+  "capability_artifacts": {
+    "workbench-ux": {
+      "reference": "references/workbench-ux.md",
+      "contracts": [],
+      "templates": [
+        "templates/wireframes/shell-3tier.html",
+        "templates/ui-invariants.spec.ts"
+      ]
+    },
+    "workspace-access": {
+      "reference": "references/workspaces-and-access.md",
+      "contracts": ["trusted-binding.v1"],
+      "templates": []
+    },
+    "storage-artifacts": {
+      "reference": "references/storage-and-artifacts.md",
+      "contracts": ["artifact-envelope.v1", "file-event.v1"],
+      "templates": []
+    },
+    "runtime-delegation": {
+      "reference": "references/runtime-and-delegation.md",
+      "contracts": [],
+      "templates": [
+        "templates/worker-manifest.coordinator.json",
+        "templates/worker-manifest.policy-lookup.json"
+      ]
+    },
+    "mcp-policy": {
+      "reference": "references/mcp-and-policy.md",
+      "contracts": [],
+      "templates": []
+    },
+    "context-extensions": {
+      "reference": "references/context-and-extensions.md",
+      "contracts": [],
+      "templates": []
+    },
+    "explicit-context": {
+      "reference": "references/explicit-context.md",
+      "contracts": ["context-chip.v1"],
+      "templates": ["templates/wireframes/agent-context-timeline.html"]
+    },
+    "episode-timeline": {
+      "reference": "references/episode-timeline.md",
+      "contracts": ["timeline-event.v1"],
+      "templates": ["templates/wireframes/agent-context-timeline.html"]
+    }
+  },
+  "shared_artifacts": [
+    "templates/README.md",
+    "templates/proposal.md",
+    "templates/plan.md",
+    "templates/acceptance-evidence.md",
+    "templates/role-tool-matrix.md",
+    "templates/case-workbench",
+    "templates/fixtures/customer-support"
+  ]
 }

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/nasty-framework/context-chip.schema.json",
+  "x-reference": "references/explicit-context.md",
+  "x-capability": "explicit-context",
+  "title": "Explicit composer context chip",
+  "description": "Version 1 of the explicit-context chip defined by references/explicit-context.md. A chip is a typed, removable reference attached to a composer turn; it never carries authority by itself and is resolved server-side on send.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "chip_id",
+    "kind",
+    "ref_id",
+    "label",
+    "source",
+    "created_at"
+  ],
+  "properties": {
+    "chip_id": {
+      "type": "string",
+      "pattern": "^chip_[a-z0-9_]+$"
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["episode", "alert", "file", "entity", "manual"],
+      "description": "What the reference points at. Consumers map kinds to their own registries."
+    },
+    "ref_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable identifier in the source registry (episode id, alert fingerprint, file_id, …)."
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable text shown on the chip. Redaction happens before persist."
+    },
+    "source": {
+      "type": "string",
+      "enum": ["timeline", "episode", "manual", "deep_link"],
+      "description": "How the chip was attached. \"manual\" is operator-typed; the rest come from an event surface."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

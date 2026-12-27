@@ -1,6 +1,7 @@
 import copy
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -35,6 +36,13 @@ class CompatibilityTests(unittest.TestCase):
                 dst = path / relative
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 dst.write_bytes((ROOT / relative).read_bytes())
+        # The capability->artefact manifest references chapters and templates,
+        # so synthetic snapshots must carry those trees or manifest() fails on
+        # a missing reference path before the comparison under test runs.
+        for tree in ('references', 'templates'):
+            src = ROOT / tree
+            if src.exists():
+                shutil.copytree(src, path / tree, dirs_exist_ok=True)
         self.write(path / 'contracts.json', m)
         (path / 'CHANGELOG.md').write_text(f'# Changes\n\n## {version}\n\n- Test release.\n')
         return path
@@ -53,7 +61,7 @@ class CompatibilityTests(unittest.TestCase):
         return self.invoke('compare', '--base', self.old, '--candidate', self.new, expected=expected, message=message)
 
     def test_keeps_all_old_fixtures(self):
-        self.compare(message='validated 12 historical fixtures')
+        self.compare(message='validated 16 historical fixtures')
 
     def test_rejects_mutated_schema_under_same_id(self):
         path = self.new / MANIFEST['contracts'][ART]['schema']
@@ -167,7 +175,7 @@ class CompatibilityTests(unittest.TestCase):
         command = [sys.executable, '-B', str(ROOT / 'scripts/check_release.py'), '--candidate', str(root)]
         p = subprocess.run(command, env=env, text=True, capture_output=True)
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
-        self.assertIn('validated 12 historical fixtures', p.stdout)
+        self.assertIn('validated 16 historical fixtures', p.stdout)
         m = json.loads((root / 'contracts.json').read_text())
         m['compatibility_base'] = None
         self.write(root / 'contracts.json', m)

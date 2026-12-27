@@ -1,7 +1,7 @@
 ---
 name: nasty-framework
 description: "Use when designing an agent workspace or workbench."
-version: 1.5.2
+version: 1.6.0
 license: MIT
 ---
 
@@ -114,6 +114,8 @@ end-to-end result.
 | [references/runtime-and-delegation.md](references/runtime-and-delegation.md) | Run contract, state machine, manifests, budgets, reconnect, replay |
 | [references/mcp-and-policy.md](references/mcp-and-policy.md) | Tool registry, discovery, invocation, approval, credentials, audit |
 | [references/workbench-ux.md](references/workbench-ux.md) | Regions, tabs, quick open, focus, drafts, states, themes |
+| [references/explicit-context.md](references/explicit-context.md) | Optional `explicit-context`: framed composer, removable context chips, the pending-slot bus, signals vs episodes |
+| [references/episode-timeline.md](references/episode-timeline.md) | Optional `episode-timeline`: ordered event projection, add-as-context and open actions, fixed status vocabulary |
 | [references/context-and-extensions.md](references/context-and-extensions.md) | Memory, runtime skills, recipes, blueprints, gated extras |
 | [references/acceptance.md](references/acceptance.md) | Vertical slice, role/tool matrix, schemas, QA and portability checklists |
 | [templates/README.md](templates/README.md) | Copyable matrix, manifests, schemas, fixtures, evidence sheet |

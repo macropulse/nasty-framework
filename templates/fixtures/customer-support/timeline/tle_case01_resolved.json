@@ -1,0 +1,10 @@
+{
+  "event_id": "tle_case01_resolved",
+  "kind": "episode",
+  "status": "resolved",
+  "title": "Episode inc_case01_5xx resolved",
+  "occurred_at": "2026-12-07T08:02:00Z",
+  "resolved_at": "2026-12-07T08:09:00Z",
+  "scope": { "project": "shop", "environment": "stag" },
+  "ref_id": "inc_case01_5xx"
+}

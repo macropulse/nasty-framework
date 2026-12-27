@@ -1,0 +1,10 @@
+{
+  "event_id": "tle_case01_firing",
+  "kind": "alert",
+  "status": "firing",
+  "title": "Upstream 5xx spike",
+  "occurred_at": "2026-12-07T08:00:00Z",
+  "resolved_at": null,
+  "scope": { "project": "shop", "environment": "stag" },
+  "ref_id": "fp_case01_5xx"
+}

@@ -1,5 +1,9 @@
 # Workbench UX
 
+<!-- nasty-artefacts begin (generated; do not edit) -->
+> **Artefacts:** contracts: — · templates: templates/wireframes/shell-3tier.html, templates/ui-invariants.spec.ts
+<!-- nasty-artefacts end -->
+
 **Status:** reference contract for the Nasty Framework skill. It defines behavior to implement
 and test. It is not evidence that any runtime implements it, and it is not a design-system port.
 
@@ -107,6 +111,8 @@ Adapt the shell across three viewport tiers rather than collapsing everything be
 - Dense multi-filter toolbars (such as boards or tables) should keep at most two rows visible on phone (title + `Filters (N)` toggle on row 1; primary scope/entity picker on row 2), collapsing secondary filters behind the toggle.
 - Embed workspace and environment scope controls directly inside the chat composer input box so active context stays visible where the operator types without consuming extra header rows.
 - Group selectable models in the model picker by provider and routing tier (using labeled option groups) rather than presenting a flat ungrouped list.
+- An agent console's internal sections (chat / episodes / …) live in the rail's existing header tab row, never a second stacked strip below it; the rail header is the single tab bar for the panel.
+- Keep monitoring **signals** (alerts) in the monitoring page and investigated **episodes** in the agent console. An event surface may offer "ask the agent" to pull one signal into the chat as context, but the console must not re-implement the monitoring page as a tab (see the optional `explicit-context` and `episode-timeline` capabilities).
 
 ### Spatial budget and layout invariants
 
@@ -127,6 +133,8 @@ executable geometry checks
 | Phone multi-filter toolbar | At most `2` visible rows (`<= 96px`) by default; secondary filters behind `Filters (N)` |
 | Horizontal board scroll | Flex-column host (`overflow: hidden; min-width: 0`) + inner scroller where `scrollLeft` advances `0 -> >0` |
 | Workspace route | `0` nested rail tablists or `"open in bottom drawer"` placeholder gates |
+| Compact mobile/tablet controls | Top bar `46px` (phone `44px`); icon/menu/pager controls `30–36px`; open-tabs strip `38px` with `28px` tabs; drawer rows `<=36px` |
+| Live-tail transcript | Programmatic tail jumps are instant (`scroll-behavior: auto`) and retry across two frames + a short timeout; a send re-arms scroll-to-latest; reaching the bottom stamps the read receipt |
 
 ### Mount once, hide the pane
 
