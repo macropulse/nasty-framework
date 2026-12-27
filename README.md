@@ -55,6 +55,7 @@ Building an AI-assisted portal or workbench looks easy until you ship past a cha
 | **Runs, delegation & replay** | Closed tabs kill runs, replay re-executes tools, child agents widen permissions | Disconnect ≠ cancel, live/replay share one projection, strict child tool subsets & budgets — [runtime & delegation](references/runtime-and-delegation.md) |
 | **Tools & approvals** | Agents approve their own mutations or mutate arguments after approval | Single typed registry, `TOOL_NOT_FOUND` for hidden tools, approval bound to `arguments_hash` — [MCP & policy](references/mcp-and-policy.md) |
 | **Workbench UI & mobile UX** | Colliding buttons on phones/foldables, duplicate headers, focus-stealing auto-opens, broken board scroll | Three regions (`nav` / `canvas` / `rail`), two tab stores, 3-tier responsive shell (`<600px` drawer, `600–1023px` rail, `>=1024px` dock), hard spatial budgets & Playwright invariants — [workbench UX](references/workbench-ux.md) |
+| **Agent context & episode triage** | Chat with no way to point the agent at an episode, or a filter bar that hides the feed; alerts duplicated inside the agent console | Framed composer with removable context chips and a pending-slot bus; episode timeline with add-as-context — [explicit context](references/explicit-context.md) · [episode timeline](references/episode-timeline.md) |
 
 ---
 
@@ -106,6 +107,8 @@ These examples are illustrative, not normative. See the [examples index](docs/ex
 | [`references/runtime-and-delegation.md`](references/runtime-and-delegation.md) | Run state machine, worker manifests, budgets, reconnect & replay |
 | [`references/mcp-and-policy.md`](references/mcp-and-policy.md) | Tool registry, discovery, invocation, argument-bound approvals, audit |
 | [`references/workbench-ux.md`](references/workbench-ux.md) | Three regions, dual tab stores, focus safety, 3-tier responsive shell, spatial budgets |
+| [`references/explicit-context.md`](references/explicit-context.md) | Optional `explicit-context`: framed composer, context chips, pending-slot bus, signals vs episodes |
+| [`references/episode-timeline.md`](references/episode-timeline.md) | Optional `episode-timeline`: ordered event projection, add-as-context/open, fixed status vocabulary |
 | [`references/context-and-extensions.md`](references/context-and-extensions.md) | Memory, runtime skills, recipes, blueprints, gated extras |
 | [`references/acceptance.md`](references/acceptance.md) | Vertical slice, role/tool matrix, QA and portability checklists |
 | [`templates/wireframes/shell-3tier.html`](templates/wireframes/shell-3tier.html) | Self-contained 3-tier annotated wireframe reference (Desktop / Foldable / Phone) |

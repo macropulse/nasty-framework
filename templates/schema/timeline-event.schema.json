@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/nasty-framework/timeline-event.schema.json",
+  "title": "Episode/alert timeline event",
+  "description": "Version 1 of the timeline event defined by references/episode-timeline.md. A timeline is a read-only projection of monitored or investigated events; each row may offer an add-as-context action that produces a context-chip.v1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "kind",
+    "status",
+    "title",
+    "occurred_at"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "pattern": "^tle_[a-z0-9_]+$"
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["alert", "episode", "run", "maintenance"],
+      "description": "The kind of event. \"alert\" is a monitoring signal; \"episode\" is an investigated incident."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["firing", "warning", "open", "resolved", "done"],
+      "description": "Presentation status; consumers map to their own status vocabulary."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "resolved_at": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "description": "Optional projection labels (project, environment, cluster, …). Never authority."
+    },
+    "ref_id": {
+      "type": "string",
+      "description": "Stable identifier used by the add-as-context action to build a context chip."
+    }
+  }
+}

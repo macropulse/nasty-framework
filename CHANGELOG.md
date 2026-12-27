@@ -1,5 +1,12 @@
 # Release notes
 
+## 1.6.0
+
+- Add two optional capabilities, `explicit-context` and `episode-timeline`, with reference chapters, JSON schemas (`context-chip.v1`, `timeline-event.v1`) and synthetic fixtures. Products adopt them per business need; they are not forced onto every consumer.
+- `explicit-context` specifies the framed composer with removable context chips, the pending-slot context bus (a context pushed while the composer host is unmounted lands exactly once on next mount), and the signals-vs-episodes separation rule.
+- `episode-timeline` specifies the ordered event projection with at most "add as context" and "open" per row and a fixed status vocabulary.
+- Extend `workbench-ux` with the agent-console section rule (sections live in the rail header, never a stacked second strip), the compact mobile/tablet control recipe, and the live-tail scroll / read-receipt behaviour as checkable invariants.
+
 ## 1.5.2
 
 - Add two real product screenshots to the public README as showcases.

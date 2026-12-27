@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nasty Framework — Explicit Context &amp; Episode Timeline Wireframe</title>
+  <style>
+    :root {
+      --bg: #0d1117; --surface: #161b22; --surface-2: #1c222b; --border: #2c3440;
+      --text: #e6edf3; --muted: #8b949e; --accent: #388bfd; --accent-soft: rgba(56,139,253,.14);
+      --ok: #3fb950; --warn: #d29922; --err: #f85149; --purple: #bc8cff;
+      --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 32px 48px; background: var(--bg); color: var(--text);
+      font-family: var(--sans); font-size: 13px; line-height: 1.45; }
+    h1 { margin: 0 0 6px; font-size: 20px; font-weight: 600; }
+    .subtitle { margin: 0 0 24px; color: var(--muted); max-width: 860px; }
+    .grid { display: grid; grid-template-columns: minmax(340px,1fr) minmax(340px,1fr); gap: 24px; align-items: start; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .panel-head { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    .panel-title { font-weight: 650; font-size: 12.5px; }
+    .tag { font-size: 9.5px; font-weight: 750; letter-spacing: .4px; text-transform: uppercase;
+      border: 1px solid var(--border); border-radius: 999px; padding: 1px 6px; color: var(--muted); }
+    .note { padding: 8px 10px; color: var(--muted); font-size: 11.5px; border-top: 1px dashed var(--border); }
+    /* composer */
+    .composer { margin: 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); padding: 8px 9px 6px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+    .chip { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; font-size: 11px;
+      padding: 3px 5px 3px 8px; border: 1px solid rgba(56,139,253,.45); background: var(--accent-soft); color: var(--accent); }
+    .chip.file { border-color: rgba(188,140,255,.45); background: rgba(188,140,255,.10); color: var(--purple); }
+    .chip button { border: 0; background: transparent; color: inherit; width: 16px; height: 16px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .composer-row { display: flex; align-items: flex-end; gap: 8px; }
+    .composer-row textarea { flex: 1; border: 0; background: transparent; resize: none; min-height: 40px; color: var(--text); font: inherit; }
+    .ghost { width: 34px; height: 34px; border: 0; border-radius: 50%; background: transparent; color: var(--accent);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    /* timeline */
+    .timeline { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 12px 12px 12px 30px; }
+    .timeline::before { content: ""; position: absolute; left: 17px; top: 16px; bottom: 16px; width: 1px; background: var(--border); }
+    .row { position: relative; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); padding: 9px 10px; }
+    .row::before { content: ""; position: absolute; left: -16px; top: 13px; width: 9px; height: 9px; border-radius: 50%;
+      background: var(--muted); border: 2px solid var(--surface); }
+    .row.firing::before { background: var(--err); } .row.open::before { background: #f0883e; } .row.resolved::before { background: var(--ok); }
+    .row-top { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .pill { font-size: 9.5px; font-weight: 750; text-transform: uppercase; letter-spacing: .4px; border: 1px solid var(--border); border-radius: 999px; padding: 1px 6px; }
+    .pill.firing { border-color: rgba(248,81,73,.5); color: var(--err); } .pill.open { border-color: rgba(240,136,62,.5); color: #f0883e; } .pill.resolved { border-color: rgba(63,185,80,.5); color: var(--ok); }
+    .row-title { font-weight: 650; font-size: 12.5px; }
+    .row-time { margin-left: auto; color: var(--muted); font-size: 10.5px; }
+    .row-meta { display: flex; gap: 6px; color: var(--muted); font-size: 10.5px; margin-bottom: 7px; }
+    .mini { border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--muted); font-size: 10.5px; padding: 3px 7px; cursor: pointer; }
+    .mini.primary { border-color: rgba(56,139,253,.55); color: var(--accent); }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <h1>Explicit Context &amp; Episode Timeline</h1>
+  <p class="subtitle">Optional capabilities <code>explicit-context</code> and <code>episode-timeline</code>.
+    Left: the framed composer carries removable context chips and a ghost attach/send. Right: an episode
+    timeline where each row offers at most "add as context" (produces a chip via the bus) or "open".</p>
+  <div class="grid">
+    <section class="panel">
+      <div class="panel-head"><span class="panel-title">Composer (explicit-context)</span><span class="tag">one frame</span></div>
+      <div class="composer">
+        <div class="chips">
+          <span class="chip">Episode inc_case01_5xx <button aria-label="Remove">×</button></span>
+          <span class="chip file">evidence.log <button aria-label="Remove">×</button></span>
+        </div>
+        <div class="composer-row">
+          <textarea rows="2" placeholder="Ask the agent…"></textarea>
+          <button class="ghost" aria-label="Add attachment">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+          </button>
+          <button class="ghost" aria-label="Send message">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="note">Chips are removable and live inside the frame. Attach-only send is allowed. The bus hands a chip to a closed host and delivers it once on next mount.</div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><span class="panel-title">Episode timeline (episode-timeline)</span><span class="tag">projection</span></div>
+      <div class="timeline">
+        <div class="row firing">
+          <div class="row-top"><span class="pill firing">Firing</span><span class="row-title">Upstream 5xx spike</span><span class="row-time">08:00</span></div>
+          <div class="row-meta"><span>shop / stag</span><code>fp_case01_5xx</code></div>
+          <button class="mini primary">Add as context</button>
+        </div>
+        <div class="row open">
+          <div class="row-top"><span class="pill open">Open</span><span class="row-title">Episode inc_case01_5xx</span><span class="row-time">08:02</span></div>
+          <div class="row-meta"><code>inc_case01_5xx</code><span>L1 done · L2 queued</span></div>
+          <button class="mini primary">Add as context</button>&nbsp;<button class="mini">Open</button>
+        </div>
+        <div class="row resolved">
+          <div class="row-top"><span class="pill resolved">Resolved</span><span class="row-title">Episode inc_case01_5xx</span><span class="row-time">08:09</span></div>
+          <div class="row-meta"><code>inc_case01_5xx</code><span>7m</span></div>
+          <button class="mini">Add as context</button>
+        </div>
+      </div>
+      <div class="note">Rows are read-only projections. At most two actions per row: add-as-context (chip via bus) or open.</div>
+    </section>
+  </div>
+</body>
+</html>

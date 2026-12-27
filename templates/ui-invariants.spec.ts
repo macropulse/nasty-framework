@@ -29,6 +29,10 @@ const SELECTORS = {
   boardHeader: ".kb-page-header",
   boardScroller: ".kb-board-wrap",
   workspaceDuplicateRail: ".workbench-rail-strip, [data-testid='workbench-phone-terminal-gate']",
+  composerFrame: ".composer-frame, [data-testid='ops-composer']",
+  composerInput: ".composer-frame textarea, [data-testid='ops-composer-input']",
+  contextChip: ".context-chip, [data-testid='ops-context-chip']",
+  timelineRow: ".timeline-row, [data-testid='ops-timeline-row']",
 };
 
 async function assertNoSiblingCollisions(page: Page, selector: string) {
@@ -121,6 +125,43 @@ test.describe("NASTY phone board invariants (390x844)", () => {
     });
     if (scroll.scrollWidth > scroll.clientWidth) {
       expect(scroll.after, "Horizontal board container must actually scroll").toBeGreaterThan(scroll.before);
+    }
+  });
+});
+
+// Optional capabilities: explicit-context + episode-timeline. Fill SELECTORS
+// only if your product adopts them; otherwise delete this block.
+test.describe("NASTY explicit-context & episode-timeline invariants", () => {
+  test("composer is one frame with a frameless textarea and ghost controls", async ({ page }: { page: Page }) => {
+    await page.goto(ROUTES.entitySection);
+    const frame = await page.locator(SELECTORS.composerFrame).evaluate((el: HTMLElement) => {
+      const css = getComputedStyle(el);
+      const input = el.querySelector("textarea");
+      const inputCss = input ? getComputedStyle(input) : null;
+      return { radius: parseFloat(css.borderTopLeftRadius), inputBorder: inputCss?.borderTopWidth ?? "0" };
+    });
+    expect(frame.radius, "Composer frame must be rounded (>=10px)").toBeGreaterThanOrEqual(10);
+    expect(parseFloat(frame.inputBorder), "Textarea inside the frame must be frameless").toBe(0);
+  });
+
+  test("context chips are removable and removing one keeps the draft", async ({ page }: { page: Page }) => {
+    await page.goto(ROUTES.entitySection);
+    const chip = page.locator(SELECTORS.contextChip).first();
+    if ((await chip.count()) === 0) return; // product has no chip attached yet
+    await page.locator(SELECTORS.composerInput).fill("draft stays");
+    const before = await page.locator(SELECTORS.contextChip).count();
+    await chip.locator("button").first().click();
+    expect(await page.locator(SELECTORS.contextChip).count()).toBe(before - 1);
+    await expect(page.locator(SELECTORS.composerInput)).toHaveValue("draft stays");
+  });
+
+  test("timeline rows offer at most add-as-context and open", async ({ page }: { page: Page }) => {
+    await page.goto(ROUTES.entitySection);
+    const rows = page.locator(SELECTORS.timelineRow);
+    const count = await rows.count();
+    for (let i = 0; i < count; i += 1) {
+      const buttons = await rows.nth(i).locator("button").count();
+      expect(buttons, `Timeline row ${i} must offer <= 2 actions`).toBeLessThanOrEqual(2);
     }
   });
 });

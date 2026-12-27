@@ -1,14 +1,16 @@
 {
   "format": 1,
-  "framework_version": "1.5.2",
-  "compatibility_base": "1.5.1",
+  "framework_version": "1.6.0",
+  "compatibility_base": "1.5.2",
   "capabilities": [
     "workbench-ux",
     "workspace-access",
     "storage-artifacts",
     "runtime-delegation",
     "mcp-policy",
-    "context-extensions"
+    "context-extensions",
+    "explicit-context",
+    "episode-timeline"
   ],
   "contracts": {
     "artifact-envelope.v1": {
@@ -41,6 +43,20 @@
       "fixtures": [
         "templates/case-workbench/denial-audit.json",
         "templates/fixtures/customer-support/denial-audit.json"
+      ]
+    },
+    "context-chip.v1": {
+      "schema": "templates/schema/context-chip.schema.json",
+      "fixtures": [
+        "templates/fixtures/customer-support/context/chip_case01_inc.json",
+        "templates/fixtures/customer-support/context/chip_case01_manual.json"
+      ]
+    },
+    "timeline-event.v1": {
+      "schema": "templates/schema/timeline-event.schema.json",
+      "fixtures": [
+        "templates/fixtures/customer-support/timeline/tle_case01_firing.json",
+        "templates/fixtures/customer-support/timeline/tle_case01_resolved.json"
       ]
     }
   }
