@@ -1,6 +1,6 @@
 # Release notes
 
-## Unreleased
+## 1.7.0
 
 - Set `compatibility_base` to `1.6.0` (it was left at `1.5.2` when v1.6.0 shipped), fixing the Compatibility CI gate that compares against the newest released ancestor.
 - Add `references/retrofit-existing-app.md`: first-pass adoption failure catalogue and normative rules for retrofitting the shell onto existing applications (menu completeness per tier, folded right-edge rail as the collapsed state, composer frame with in-box send, shell stacking ladder, legacy CSS audit, eager first pages plus visible media failure states), with a one-shot adoption checklist.

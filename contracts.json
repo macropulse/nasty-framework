@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "framework_version": "1.6.0",
+  "framework_version": "1.7.0",
   "compatibility_base": "1.6.0",
   "capabilities": [
     "workbench-ux",
