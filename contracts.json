@@ -1,7 +1,7 @@
 {
   "format": 1,
   "framework_version": "1.6.0",
-  "compatibility_base": "1.5.2",
+  "compatibility_base": "1.6.0",
   "capabilities": [
     "workbench-ux",
     "workspace-access",
