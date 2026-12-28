@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "framework_version": "1.6.0",
-  "compatibility_base": "1.5.2",
+  "framework_version": "1.7.0",
+  "compatibility_base": "1.6.0",
   "capabilities": [
     "workbench-ux",
     "workspace-access",
@@ -10,7 +10,8 @@
     "mcp-policy",
     "context-extensions",
     "explicit-context",
-    "episode-timeline"
+    "episode-timeline",
+    "retrofit-existing-app"
   ],
   "contracts": {
     "artifact-envelope.v1": {
@@ -71,12 +72,17 @@
     },
     "workspace-access": {
       "reference": "references/workspaces-and-access.md",
-      "contracts": ["trusted-binding.v1"],
+      "contracts": [
+        "trusted-binding.v1"
+      ],
       "templates": []
     },
     "storage-artifacts": {
       "reference": "references/storage-and-artifacts.md",
-      "contracts": ["artifact-envelope.v1", "file-event.v1"],
+      "contracts": [
+        "artifact-envelope.v1",
+        "file-event.v1"
+      ],
       "templates": []
     },
     "runtime-delegation": {
@@ -99,13 +105,28 @@
     },
     "explicit-context": {
       "reference": "references/explicit-context.md",
-      "contracts": ["context-chip.v1"],
-      "templates": ["templates/wireframes/agent-context-timeline.html"]
+      "contracts": [
+        "context-chip.v1"
+      ],
+      "templates": [
+        "templates/wireframes/agent-context-timeline.html"
+      ]
     },
     "episode-timeline": {
       "reference": "references/episode-timeline.md",
-      "contracts": ["timeline-event.v1"],
-      "templates": ["templates/wireframes/agent-context-timeline.html"]
+      "contracts": [
+        "timeline-event.v1"
+      ],
+      "templates": [
+        "templates/wireframes/agent-context-timeline.html"
+      ]
+    },
+    "retrofit-existing-app": {
+      "reference": "references/retrofit-existing-app.md",
+      "contracts": [],
+      "templates": [
+        "templates/retrofit-invariants.spec.ts"
+      ]
     }
   },
   "shared_artifacts": [

@@ -15,6 +15,7 @@ the contracts in [`../references/`](../references/), not a runtime and not a sta
 | [`acceptance-evidence.md`](acceptance-evidence.md) | Evidence sheet for a vertical-slice run: fixture vs live boundary, checks, gaps |
 | [`wireframes/shell-3tier.html`](wireframes/shell-3tier.html) | Annotated three-tier spatial wireframe reference (desktop `1440×900`, foldable `700×840`, phone `390×844`) |
 | [`ui-invariants.spec.ts`](ui-invariants.spec.ts) | Drop-in Playwright geometry-invariant test template (collisions, gutter alignment, icon parity, mobile toolbar height, horizontal scroll, workspace purity) |
+| [`retrofit-invariants.spec.ts`](retrofit-invariants.spec.ts) | Drop-in Playwright geometry invariants for retrofitting onto existing apps (flush menu offset per tier, shell scroll containment, folded rail strip, in-box send, stacking hit-tests, asset failure notice) |
 | [`fixtures/customer-support/`](fixtures/customer-support/README.md) | Synthetic case: binding, note, ticket CSV, table artifact, child result, denial evidence, file events, fixture manifest, live/replay reference |
 
 ## Planning a product
