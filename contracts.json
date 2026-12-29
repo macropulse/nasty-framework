@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "framework_version": "1.7.0",
-  "compatibility_base": "1.6.0",
+  "framework_version": "1.8.0",
+  "compatibility_base": "1.7.0",
   "capabilities": [
     "workbench-ux",
     "workspace-access",
@@ -11,7 +11,8 @@
     "context-extensions",
     "explicit-context",
     "episode-timeline",
-    "retrofit-existing-app"
+    "retrofit-existing-app",
+    "slop-gate"
   ],
   "contracts": {
     "artifact-envelope.v1": {
@@ -58,6 +59,13 @@
       "fixtures": [
         "templates/fixtures/customer-support/timeline/tle_case01_firing.json",
         "templates/fixtures/customer-support/timeline/tle_case01_resolved.json"
+      ]
+    },
+    "slop-report.v1": {
+      "schema": "templates/schema/slop-report.schema.json",
+      "fixtures": [
+        "templates/fixtures/slop-gate/report-sloppy.json",
+        "templates/fixtures/slop-gate/report-clean.json"
       ]
     }
   },
@@ -126,6 +134,17 @@
       "contracts": [],
       "templates": [
         "templates/retrofit-invariants.spec.ts"
+      ]
+    },
+    "slop-gate": {
+      "reference": "references/slop-gate.md",
+      "contracts": [
+        "slop-report.v1"
+      ],
+      "templates": [
+        "templates/slop-patterns.json",
+        "templates/fixtures/slop-gate/sample-sloppy.md",
+        "templates/fixtures/slop-gate/sample-clean.md"
       ]
     }
   },

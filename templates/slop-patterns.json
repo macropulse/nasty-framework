@@ -1,0 +1,210 @@
+{
+  "format": 1,
+  "version": "1.0.0",
+  "description": "Canonical pattern pack for the optional slop-gate capability. Data, not prompt text: edit and review like any other contract template.",
+  "limits": {
+    "dash_per_100_words": 2.0,
+    "min_words_for_density": 80,
+    "min_sections_for_skeleton_diversity": 3
+  },
+  "patterns": [
+    {
+      "id": "zh-bu-shi-er-shi",
+      "language": "zh",
+      "label": "不是…而是…",
+      "regex": "不是[^。！？.!?\\n]{0,24}而是"
+    },
+    {
+      "id": "zh-bu-jin-geng",
+      "language": "zh",
+      "label": "不仅…更…",
+      "regex": "不仅[^。！？.!?\\n]{0,24}更"
+    },
+    {
+      "id": "zh-zong-er-yan-zhi",
+      "language": "zh",
+      "label": "总而言之",
+      "regex": "总而言之"
+    },
+    {
+      "id": "zh-zong-shang-suo-shu",
+      "language": "zh",
+      "label": "综上所述",
+      "regex": "综上所述"
+    },
+    {
+      "id": "zh-you-ci-ke-jian",
+      "language": "zh",
+      "label": "由此可见",
+      "regex": "由此可见"
+    },
+    {
+      "id": "zh-zhi-de-zhu-yi",
+      "language": "zh",
+      "label": "值得注意的是",
+      "regex": "值得注意的是"
+    },
+    {
+      "id": "zh-zhong-suo-zhou-zhi",
+      "language": "zh",
+      "label": "众所周知",
+      "regex": "众所周知"
+    },
+    {
+      "id": "zh-bu-jin-ru-ci",
+      "language": "zh",
+      "label": "不仅如此",
+      "regex": "不仅如此"
+    },
+    {
+      "id": "zh-zai-dang-jin",
+      "language": "zh",
+      "label": "在当今",
+      "regex": "在当今"
+    },
+    {
+      "id": "en-not-just-but",
+      "language": "en",
+      "label": "not just … but …",
+      "regex": "\\bnot just\\b[^.!?\\n]{0,40}\\bbut\\b"
+    },
+    {
+      "id": "en-not-only-but-also",
+      "language": "en",
+      "label": "not only … but also …",
+      "regex": "\\bnot only\\b[^.!?\\n]{0,40}\\bbut also\\b"
+    },
+    {
+      "id": "en-its-not-its",
+      "language": "en",
+      "label": "it's not … it's …",
+      "regex": "\\bit(?:'|’)?s not\\b[^.!?\\n]{0,30}\\bit(?:'|’)?s\\b"
+    },
+    {
+      "id": "en-in-conclusion",
+      "language": "en",
+      "label": "in conclusion",
+      "regex": "\\bin conclusion\\b"
+    },
+    {
+      "id": "en-in-todays",
+      "language": "en",
+      "label": "in today's",
+      "regex": "\\bin today(?:'|’)?s\\b"
+    },
+    {
+      "id": "en-delve",
+      "language": "en",
+      "label": "delve",
+      "regex": "\\bdelve(?:s|d|ing)?\\b"
+    },
+    {
+      "id": "en-leverage",
+      "language": "en",
+      "label": "leverage",
+      "regex": "\\bleverag(?:e|es|ed|ing)\\b"
+    },
+    {
+      "id": "en-seamless",
+      "language": "en",
+      "label": "seamless",
+      "regex": "\\bseamless(?:ly)?\\b"
+    },
+    {
+      "id": "en-robust",
+      "language": "en",
+      "label": "robust",
+      "regex": "\\brobust(?:ly)?\\b"
+    },
+    {
+      "id": "en-comprehensive",
+      "language": "en",
+      "label": "comprehensive",
+      "regex": "\\bcomprehensive\\b"
+    },
+    {
+      "id": "en-game-changer",
+      "language": "en",
+      "label": "game-changer",
+      "regex": "\\bgame[- ]changer\\b"
+    },
+    {
+      "id": "en-testament-to",
+      "language": "en",
+      "label": "testament to",
+      "regex": "\\btestament to\\b"
+    },
+    {
+      "id": "en-tapestry",
+      "language": "en",
+      "label": "tapestry",
+      "regex": "\\btapestry\\b"
+    },
+    {
+      "id": "en-worth-noting",
+      "language": "en",
+      "label": "it is worth noting",
+      "regex": "\\bit (?:is|(?:'|’)?s) worth noting\\b"
+    },
+    {
+      "id": "en-moreover-furthermore",
+      "language": "en",
+      "label": "moreover / furthermore",
+      "regex": "\\b(?:moreover|furthermore)\\b"
+    },
+    {
+      "id": "en-crucial",
+      "language": "en",
+      "label": "crucial",
+      "regex": "\\bcrucial\\b"
+    },
+    {
+      "id": "en-pivotal",
+      "language": "en",
+      "label": "pivotal",
+      "regex": "\\bpivotal\\b"
+    },
+    {
+      "id": "en-unlock",
+      "language": "en",
+      "label": "unlock",
+      "regex": "\\bunlock(?:s|ed|ing)?\\b"
+    },
+    {
+      "id": "en-elevate",
+      "language": "en",
+      "label": "elevate",
+      "regex": "\\belevat(?:e|es|ed|ing)\\b"
+    },
+    {
+      "id": "en-realm",
+      "language": "en",
+      "label": "in the realm of",
+      "regex": "\\bin the realm of\\b"
+    },
+    {
+      "id": "en-navigate-landscape",
+      "language": "en",
+      "label": "navigate … landscape",
+      "regex": "\\bnavigate\\b[^.!?\\n]{0,30}\\blandscape\\b"
+    },
+    {
+      "id": "en-vital-role",
+      "language": "en",
+      "label": "plays a vital role",
+      "regex": "\\bplays? a (?:vital|key) role\\b"
+    },
+    {
+      "id": "en-stands-as",
+      "language": "en",
+      "label": "stands as a",
+      "regex": "\\bstands as a\\b"
+    },
+    {
+      "id": "en-when-it-comes",
+      "language": "en",
+      "label": "when it comes to",
+      "regex": "\\bwhen it comes to\\b"
+    }
+  ]
+}

@@ -1,5 +1,11 @@
 # Release notes
 
+## 1.8.0
+
+- Add the optional `slop-gate` capability: a deterministic, offline publishing gate for agent-written Markdown copy. It flags stock AI-ism constructions (the 「不是…而是…」「不仅…更…」「总而言之」 family and their English equivalents), em dash density (plus any em dash in a heading), and repeated section skeletons: adjacent sections may not share a skeleton, and three or more sections may not use one skeleton throughout.
+- Add `templates/slop-patterns.json` (the editable pattern pack and density limits), `scripts/slop_gate.py` (stdlib-only gate, exit 0/1/2) and the `slop-report.v1` contract with schema and two synthetic report fixtures (violating and clean).
+- `SKILL.md` procedure step 4 and the package map point at the gate for Markdown deliverables.
+
 ## 1.7.0
 
 - Set `compatibility_base` to `1.6.0` (it was left at `1.5.2` when v1.6.0 shipped), fixing the Compatibility CI gate that compares against the newest released ancestor.

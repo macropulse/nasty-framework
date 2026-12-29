@@ -1,7 +1,7 @@
 ---
 name: nasty-framework
 description: "Use when designing an agent workspace or workbench."
-version: 1.7.0
+version: 1.8.0
 license: MIT
 ---
 
@@ -103,7 +103,7 @@ fixture hashes, cross-document identifiers/codes, the run-tree replay fields, an
 evidence. The second command runs deterministic offline fixture tests, including negative cases
 for an undefined code, an equal child ceiling, replay drift, and a mutated child result. Record
 what passed, what was fixture-only, and what remains untested. Do not call a fixture pass a live
-end-to-end result.
+end-to-end result. For Markdown a person will read, adopt the optional [`slop-gate`](references/slop-gate.md) capability and run `python3 scripts/slop_gate.py <path>` before handing the file over; a non-zero exit blocks the handover.
 
 ## Package map
 
@@ -117,6 +117,7 @@ end-to-end result.
 | [references/retrofit-existing-app.md](references/retrofit-existing-app.md) | Retrofit checklist: menu completeness, folded rail, composer frame, stacking ladder, legacy CSS audit, media failure states |
 | [references/explicit-context.md](references/explicit-context.md) | Optional `explicit-context`: framed composer, removable context chips, the pending-slot bus, signals vs episodes |
 | [references/episode-timeline.md](references/episode-timeline.md) | Optional `episode-timeline`: ordered event projection, add-as-context and open actions, fixed status vocabulary |
+| [references/slop-gate.md](references/slop-gate.md) | Optional `slop-gate`: deterministic publishing gate for agent-written copy (banned constructions, em dash density, section skeletons) |
 | [references/context-and-extensions.md](references/context-and-extensions.md) | Memory, runtime skills, recipes, blueprints, gated extras |
 | [references/acceptance.md](references/acceptance.md) | Vertical slice, role/tool matrix, schemas, QA and portability checklists |
 | [templates/README.md](templates/README.md) | Copyable matrix, manifests, schemas, fixtures, evidence sheet |

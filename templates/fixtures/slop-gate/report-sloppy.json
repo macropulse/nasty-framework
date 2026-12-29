@@ -1,0 +1,121 @@
+{
+  "contract": "slop-report.v1",
+  "documents": [
+    {
+      "path": "templates/fixtures/slop-gate/sample-sloppy.md",
+      "words": 237,
+      "section_count": 4,
+      "skeletons": [
+        "p",
+        "p",
+        "p",
+        "p"
+      ],
+      "findings": [
+        {
+          "rule_id": "SLOP_SKELETON",
+          "section": "(document)",
+          "line": 1,
+          "matched": "all 4 sections share skeleton: p",
+          "excerpt": "## 方案概览"
+        },
+        {
+          "rule_id": "SLOP_PHRASE",
+          "pattern_id": "zh-bu-jin-geng",
+          "section": "方案概览",
+          "line": 3,
+          "matched": "不仅交付更慢，更",
+          "excerpt": "不是流程不够快，而是规则没有落地。不仅交付更慢，更会放大返工。总而言之，这套方案已经成熟。"
+        },
+        {
+          "rule_id": "SLOP_PHRASE",
+          "pattern_id": "zh-bu-shi-er-shi",
+          "section": "方案概览",
+          "line": 3,
+          "matched": "不是流程不够快，而是",
+          "excerpt": "不是流程不够快，而是规则没有落地。不仅交付更慢，更会放大返工。总而言之，这套方案已经成熟。"
+        },
+        {
+          "rule_id": "SLOP_PHRASE",
+          "pattern_id": "zh-zong-er-yan-zhi",
+          "section": "方案概览",
+          "line": 3,
+          "matched": "总而言之",
+          "excerpt": "不是流程不够快，而是规则没有落地。不仅交付更慢，更会放大返工。总而言之，这套方案已经成熟。"
+        },
+        {
+          "rule_id": "SLOP_DASH",
+          "section": "实施节奏——评审与上线",
+          "line": 5,
+          "matched": "em dash in heading",
+          "excerpt": "## 实施节奏——评审与上线"
+        },
+        {
+          "rule_id": "SLOP_SKELETON",
+          "section": "实施节奏——评审与上线",
+          "line": 5,
+          "matched": "adjacent duplicate skeleton: p",
+          "excerpt": "## 实施节奏——评审与上线"
+        },
+        {
+          "rule_id": "SLOP_DASH",
+          "section": "实施节奏——评审与上线",
+          "line": 7,
+          "matched": "21 em dash runs in 124 words (16.94/100 > 2/100)",
+          "excerpt": "第一阶段——梳理流程——确定边界——补齐验收。第二阶段——合并任务——固定评审——保留回滚。第三阶段——小范围试点——收集反馈——再扩大范围。第四阶段——完成迁移——记录结果——关闭变更。第五阶段——复盘成本——更新清单——安排下一次检查。第六阶段——整理文档——培训成员——交接给值班同事。第七阶段——核对权限——清理"
+        },
+        {
+          "rule_id": "SLOP_SKELETON",
+          "section": "常见问题",
+          "line": 9,
+          "matched": "adjacent duplicate skeleton: p",
+          "excerpt": "## 常见问题"
+        },
+        {
+          "rule_id": "SLOP_PHRASE",
+          "pattern_id": "zh-zhi-de-zhu-yi",
+          "section": "常见问题",
+          "line": 11,
+          "matched": "值得注意的是",
+          "excerpt": "值得注意的是，这套流程并不复杂。综上所述，团队只需要按清单执行。"
+        },
+        {
+          "rule_id": "SLOP_PHRASE",
+          "pattern_id": "zh-zong-shang-suo-shu",
+          "section": "常见问题",
+          "line": 11,
+          "matched": "综上所述",
+          "excerpt": "值得注意的是，这套流程并不复杂。综上所述，团队只需要按清单执行。"
+        },
+        {
+          "rule_id": "SLOP_SKELETON",
+          "section": "结论",
+          "line": 13,
+          "matched": "adjacent duplicate skeleton: p",
+          "excerpt": "## 结论"
+        },
+        {
+          "rule_id": "SLOP_PHRASE",
+          "pattern_id": "zh-zhong-suo-zhou-zhi",
+          "section": "结论",
+          "line": 15,
+          "matched": "众所周知",
+          "excerpt": "由此可见，先立规则再谈工具。众所周知，返工成本远高于评审成本。"
+        },
+        {
+          "rule_id": "SLOP_PHRASE",
+          "pattern_id": "zh-you-ci-ke-jian",
+          "section": "结论",
+          "line": 15,
+          "matched": "由此可见",
+          "excerpt": "由此可见，先立规则再谈工具。众所周知，返工成本远高于评审成本。"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "document_count": 1,
+    "finding_count": 13,
+    "ok": false
+  }
+}

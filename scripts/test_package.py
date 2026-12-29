@@ -290,6 +290,35 @@ def test_review_pair() -> str:
     return "two English proposal/mockup pairs match embedded copies; index lists examples"
 
 
+# ---------------------------------------------------------------- (D1) slop gate
+def test_slop_gate_flags_sloppy_and_passes_clean() -> str:
+    import slop_gate
+    root = str(cp.ROOT)
+    sloppy = slop_gate.gate_paths(["templates/fixtures/slop-gate/sample-sloppy.md"], root=root)
+    clean = slop_gate.gate_paths(["templates/fixtures/slop-gate/sample-clean.md"], root=root)
+    assert sloppy == load("templates/fixtures/slop-gate/report-sloppy.json")
+    assert clean == load("templates/fixtures/slop-gate/report-clean.json")
+    assert clean["summary"] == {"document_count": 1, "finding_count": 0, "ok": True}
+    rules = {f["rule_id"] for f in sloppy["documents"][0]["findings"]}
+    assert rules == {"SLOP_PHRASE", "SLOP_DASH", "SLOP_SKELETON"}, rules
+    schema = load("templates/schema/slop-report.schema.json")
+    assert cp.validate(sloppy, schema) == []
+    assert cp.validate(clean, schema) == []
+    exempt = slop_gate.gate_text(
+        "## A\n\nUse `不是流程慢而是规则旧` and `not just a tool but a rule`.\n", "inline.md"
+    )
+    assert exempt["documents"][0]["findings"] == []
+    dash = slop_gate.gate_text("## 进度——评审\n\n正文。\n", "heading.md")
+    assert [f["rule_id"] for f in dash["documents"][0]["findings"]] == ["SLOP_DASH"]
+    try:
+        slop_gate.parse_patterns({"format": 1}, "bad.json")
+    except slop_gate.GateConfigError:
+        pass
+    else:
+        raise AssertionError("malformed pattern pack accepted")
+    return "sloppy sample flags all three rules; clean sample passes; code spans exempt; bad config fails closed"
+
+
 def main() -> int:
     tests = [
         ("B1 undefined failure code is caught", test_undefined_code_is_caught),
@@ -303,6 +332,7 @@ def main() -> int:
         ("C4 file provenance matches the binding", test_file_provenance_matches_the_binding),
         ("B4/C1/C2 document contracts agree", test_doc_contracts_agree),
         ("Design review example", test_review_pair),
+        ("D1 slop gate flags sloppy, passes clean", test_slop_gate_flags_sloppy_and_passes_clean),
     ]
     for name, fn in tests:
         test(name, fn)

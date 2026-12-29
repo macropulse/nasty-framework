@@ -1,0 +1,22 @@
+{
+  "contract": "slop-report.v1",
+  "documents": [
+    {
+      "path": "templates/fixtures/slop-gate/sample-clean.md",
+      "words": 75,
+      "section_count": 4,
+      "skeletons": [
+        "p",
+        "list",
+        "table",
+        "quote+p"
+      ],
+      "findings": []
+    }
+  ],
+  "summary": {
+    "document_count": 1,
+    "finding_count": 0,
+    "ok": true
+  }
+}
