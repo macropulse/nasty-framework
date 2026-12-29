@@ -2,10 +2,10 @@
 
 ## 1.8.0
 
-- Add the optional `slop-gate` capability: a deterministic, offline publishing gate for agent-written Markdown copy. It flags stock AI-ism constructions (the 「不是…而是…」「不僅…更…」「總而言之」 family and their English equivalents), em dash density (plus any em dash in a heading), and repeated section skeletons: adjacent sections may not share a skeleton, and three or more sections may not use one skeleton throughout.
-- Add `templates/slop-patterns.json` (the editable pattern pack and density limits), `scripts/slop_gate.py` (stdlib-only gate, exit 0/1/2) and the `slop-report.v1` contract with schema and two synthetic report fixtures (violating and clean).
+- Add the optional `prose-gate` capability: a deterministic, offline publishing gate for agent-written Markdown copy. It flags stock AI-ism constructions (the 「不是…而是…」「不僅…更…」「總而言之」 family and their English equivalents), em dash density (plus any em dash in a heading), and repeated section skeletons: adjacent sections may not share a skeleton, and three or more sections may not use one skeleton throughout.
+- Add `templates/prose-patterns.json` (the editable pattern pack and density limits), `scripts/prose_gate.py` (stdlib-only gate, exit 0/1/2) and the `prose-report.v1` contract with schema and two synthetic report fixtures (violating and clean).
 - `SKILL.md` procedure step 4 and the package map point at the gate for Markdown deliverables.
-- Add the optional `design-slop` capability: the default visual posture for a new surface (4px/8px spacing rhythm, three-step radius scale, at most two accent steps, one stroke-matched SVG icon family, no card-inside-card, no decorative gradient, no label-repeating microcopy), with the rule that departures are recorded decisions and a copyable per-screen checklist in `templates/design-slop-checklist.md`.
+- Add the optional `design-defaults` capability: the default visual posture for a new surface (4px/8px spacing rhythm, three-step radius scale, at most two accent steps, one stroke-matched SVG icon family, no card-inside-card, no decorative gradient, no label-repeating microcopy), with the rule that departures are recorded decisions and a copyable per-screen checklist in `templates/design-defaults-checklist.md`.
 
 ## 1.7.0
 

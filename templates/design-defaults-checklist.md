@@ -1,4 +1,4 @@
-# Design slop checklist
+# Design defaults checklist
 
 Copy into a design review and fill one row per screen or state. A pass means the screen matches the token set; a deviation records the token, owner, scope and reason.
 

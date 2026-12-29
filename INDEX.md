@@ -7,13 +7,13 @@ templates that belong to it; `shared_artifacts` are cross-cutting aids.
 | Capability | Reference | Contracts | Templates |
 |---|---|---|---|
 | `context-extensions` | `references/context-and-extensions.md` | — | — |
-| `design-slop` | `references/design-slop.md` | — | `templates/design-slop-checklist.md` |
+| `design-defaults` | `references/design-defaults.md` | — | `templates/design-defaults-checklist.md` |
 | `episode-timeline` | `references/episode-timeline.md` | `timeline-event.v1` | `templates/wireframes/agent-context-timeline.html` |
 | `explicit-context` | `references/explicit-context.md` | `context-chip.v1` | `templates/wireframes/agent-context-timeline.html` |
 | `mcp-policy` | `references/mcp-and-policy.md` | — | — |
+| `prose-gate` | `references/prose-gate.md` | `prose-report.v1` | `templates/prose-patterns.json`, `templates/fixtures/prose-gate/sample-violating.md`, `templates/fixtures/prose-gate/sample-clean.md` |
 | `retrofit-existing-app` | `references/retrofit-existing-app.md` | — | `templates/retrofit-invariants.spec.ts` |
 | `runtime-delegation` | `references/runtime-and-delegation.md` | — | `templates/worker-manifest.coordinator.json`, `templates/worker-manifest.policy-lookup.json` |
-| `slop-gate` | `references/slop-gate.md` | `slop-report.v1` | `templates/slop-patterns.json`, `templates/fixtures/slop-gate/sample-sloppy.md`, `templates/fixtures/slop-gate/sample-clean.md` |
 | `storage-artifacts` | `references/storage-and-artifacts.md` | `artifact-envelope.v1`, `file-event.v1` | — |
 | `workbench-ux` | `references/workbench-ux.md` | — | `templates/wireframes/shell-3tier.html`, `templates/ui-invariants.spec.ts` |
 | `workspace-access` | `references/workspaces-and-access.md` | `trusted-binding.v1` | — |

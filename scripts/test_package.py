@@ -290,27 +290,27 @@ def test_review_pair() -> str:
     return "two English proposal/mockup pairs match embedded copies; index lists examples"
 
 
-# ---------------------------------------------------------------- (D1) slop gate
-def test_slop_gate_flags_sloppy_and_passes_clean() -> str:
-    import slop_gate
+# ---------------------------------------------------------------- (D1) prose gate
+def test_prose_gate_flags_violating_and_passes_clean() -> str:
+    import prose_gate
     root = str(cp.ROOT)
-    sloppy = slop_gate.gate_paths(["templates/fixtures/slop-gate/sample-sloppy.md"], root=root)
-    clean = slop_gate.gate_paths(["templates/fixtures/slop-gate/sample-clean.md"], root=root)
-    assert sloppy == load("templates/fixtures/slop-gate/report-sloppy.json")
-    assert clean == load("templates/fixtures/slop-gate/report-clean.json")
+    violating = prose_gate.gate_paths(["templates/fixtures/prose-gate/sample-violating.md"], root=root)
+    clean = prose_gate.gate_paths(["templates/fixtures/prose-gate/sample-clean.md"], root=root)
+    assert violating == load("templates/fixtures/prose-gate/report-violating.json")
+    assert clean == load("templates/fixtures/prose-gate/report-clean.json")
     assert clean["summary"] == {"document_count": 1, "finding_count": 0, "ok": True}
-    rules = {f["rule_id"] for f in sloppy["documents"][0]["findings"]}
-    assert rules == {"SLOP_PHRASE", "SLOP_DASH", "SLOP_SKELETON"}, rules
-    schema = load("templates/schema/slop-report.schema.json")
-    assert cp.validate(sloppy, schema) == []
+    rules = {f["rule_id"] for f in violating["documents"][0]["findings"]}
+    assert rules == {"PROSE_PHRASE", "PROSE_DASH", "PROSE_SKELETON"}, rules
+    schema = load("templates/schema/prose-report.schema.json")
+    assert cp.validate(violating, schema) == []
     assert cp.validate(clean, schema) == []
-    exempt = slop_gate.gate_text(
+    exempt = prose_gate.gate_text(
         "## A\n\nUse `不是流程慢而是規則舊` and `not just a tool but a rule`.\n", "inline.md"
     )
     assert exempt["documents"][0]["findings"] == []
-    dash = slop_gate.gate_text("## 進度——評審\n\n正文。\n", "heading.md")
-    assert [f["rule_id"] for f in dash["documents"][0]["findings"]] == ["SLOP_DASH"]
-    pre = slop_gate.gate_text("Intro text before any heading.\n\n## A\n\n- one\n", "pre.md")
+    dash = prose_gate.gate_text("## 進度——評審\n\n正文。\n", "heading.md")
+    assert [f["rule_id"] for f in dash["documents"][0]["findings"]] == ["PROSE_DASH"]
+    pre = prose_gate.gate_text("Intro text before any heading.\n\n## A\n\n- one\n", "pre.md")
     assert pre["documents"][0]["skeletons"] == ["p", "list"]
     import os
     import tempfile
@@ -319,20 +319,20 @@ def test_slop_gate_flags_sloppy_and_passes_clean() -> str:
         handle.write("## A\n\nbody\n")
         handle.close()
         try:
-            slop_gate.gate_paths([handle.name], root=root)
-        except slop_gate.GatePathError:
+            prose_gate.gate_paths([handle.name], root=root)
+        except prose_gate.GatePathError:
             pass
         else:
             raise AssertionError("path outside --root accepted")
     finally:
         os.unlink(handle.name)
     try:
-        slop_gate.parse_patterns({"format": 1}, "bad.json")
-    except slop_gate.GateConfigError:
+        prose_gate.parse_patterns({"format": 1}, "bad.json")
+    except prose_gate.GateConfigError:
         pass
     else:
         raise AssertionError("malformed pattern pack accepted")
-    return "sloppy sample flags all three rules; clean sample passes; code spans exempt; preamble detected; root confinement enforced; bad config fails closed"
+    return "violating sample flags all three rules; clean sample passes; code spans exempt; preamble detected; root confinement enforced; bad config fails closed"
 
 
 def main() -> int:
@@ -348,7 +348,7 @@ def main() -> int:
         ("C4 file provenance matches the binding", test_file_provenance_matches_the_binding),
         ("B4/C1/C2 document contracts agree", test_doc_contracts_agree),
         ("Design review example", test_review_pair),
-        ("D1 slop gate flags sloppy, passes clean", test_slop_gate_flags_sloppy_and_passes_clean),
+        ("D1 prose gate flags violating, passes clean", test_prose_gate_flags_violating_and_passes_clean),
     ]
     for name, fn in tests:
         test(name, fn)

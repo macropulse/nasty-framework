@@ -12,8 +12,8 @@
     "explicit-context",
     "episode-timeline",
     "retrofit-existing-app",
-    "slop-gate",
-    "design-slop"
+    "prose-gate",
+    "design-defaults"
   ],
   "contracts": {
     "artifact-envelope.v1": {
@@ -62,11 +62,11 @@
         "templates/fixtures/customer-support/timeline/tle_case01_resolved.json"
       ]
     },
-    "slop-report.v1": {
-      "schema": "templates/schema/slop-report.schema.json",
+    "prose-report.v1": {
+      "schema": "templates/schema/prose-report.schema.json",
       "fixtures": [
-        "templates/fixtures/slop-gate/report-sloppy.json",
-        "templates/fixtures/slop-gate/report-clean.json"
+        "templates/fixtures/prose-gate/report-violating.json",
+        "templates/fixtures/prose-gate/report-clean.json"
       ]
     }
   },
@@ -137,22 +137,22 @@
         "templates/retrofit-invariants.spec.ts"
       ]
     },
-    "slop-gate": {
-      "reference": "references/slop-gate.md",
+    "prose-gate": {
+      "reference": "references/prose-gate.md",
       "contracts": [
-        "slop-report.v1"
+        "prose-report.v1"
       ],
       "templates": [
-        "templates/slop-patterns.json",
-        "templates/fixtures/slop-gate/sample-sloppy.md",
-        "templates/fixtures/slop-gate/sample-clean.md"
+        "templates/prose-patterns.json",
+        "templates/fixtures/prose-gate/sample-violating.md",
+        "templates/fixtures/prose-gate/sample-clean.md"
       ]
     },
-    "design-slop": {
-      "reference": "references/design-slop.md",
+    "design-defaults": {
+      "reference": "references/design-defaults.md",
       "contracts": [],
       "templates": [
-        "templates/design-slop-checklist.md"
+        "templates/design-defaults-checklist.md"
       ]
     }
   },

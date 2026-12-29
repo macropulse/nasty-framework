@@ -1,7 +1,7 @@
-# Design slop floor (optional capability: `design-slop`)
+# Design defaults (optional capability: `design-defaults`)
 
 <!-- nasty-artefacts begin (generated; do not edit) -->
-> **Artefacts:** contracts: — · templates: templates/design-slop-checklist.md
+> **Artefacts:** contracts: — · templates: templates/design-defaults-checklist.md
 <!-- nasty-artefacts end -->
 
 Adopt this capability for a new product surface or theme that has no owner-supplied design system yet. It records the visual defaults that read as a generated dashboard, and the rule for departing from them. It is optional: an existing design system, brand guide or owner brief overrides it, and a departure is a decision, not a defect.
@@ -31,7 +31,7 @@ Any departure (brand gradient, oversized radius, a second accent family) is reco
 
 ## 4. Review checklist
 
-[`templates/design-slop-checklist.md`](../templates/design-slop-checklist.md) carries the per-screen checklist. Every row is a token question or a screen fact, not a preference; unresolved rows go to the owner as decisions.
+[`templates/design-defaults-checklist.md`](../templates/design-defaults-checklist.md) carries the per-screen checklist. Every row is a token question or a screen fact, not a preference; unresolved rows go to the owner as decisions.
 
 ## 5. Acceptance
 
