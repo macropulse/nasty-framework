@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Deterministic, offline publishing gate for agent-written Markdown copy.
 
-Implements the optional `prose-gate` capability defined in references/prose-gate.md.
+Implements the optional `ai-prose-gate` capability defined in references/ai-prose-gate.md.
 Stdlib only; Python 3.9+.
 
 Exit codes:
   0  no findings
   1  one or more findings (do not publish)
-  2  configuration (`PROSE_CONFIG`) or path (`PROSE_PATH`) error
+  2  configuration (`AI_PROSE_CONFIG`) or path (`AI_PROSE_PATH`) error
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ import sys
 from typing import Iterable, Sequence
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_PATTERNS = ROOT / "templates" / "prose-patterns.json"
+DEFAULT_PATTERNS = ROOT / "templates" / "ai-prose-patterns.json"
 
 ATX_HEADING_RE = re.compile(r"^[ \t]{0,3}(#{1,6})[ \t]+(.+?)(?:[ \t]+#+)?[ \t]*$")
 FENCE_OPEN_RE = re.compile(r"^[ \t]{0,3}(`{3,}|~{3,})(.*)$")
@@ -321,7 +321,7 @@ def gate_document(text: str, path_label: str, pack: PatternPack | None = None) -
                 for match in pat.regex.finditer(body_text):
                     line_offset = body_text[: match.start()].count("\n")
                     lineno = sec.body_lines[line_offset][0]
-                    dedupe_key = ("PROSE_PHRASE", lineno, pat.id)
+                    dedupe_key = ("AI_PROSE_PHRASE", lineno, pat.id)
                     if dedupe_key in seen_phrases:
                         continue
                     seen_phrases.add(dedupe_key)
@@ -329,7 +329,7 @@ def gate_document(text: str, path_label: str, pack: PatternPack | None = None) -
                     excerpt = orig_lines[lineno - 1].strip()[:160]
                     findings.append(
                         {
-                            "rule_id": "PROSE_PHRASE",
+                            "rule_id": "AI_PROSE_PHRASE",
                             "pattern_id": pat.id,
                             "section": sec.title,
                             "line": lineno,
@@ -342,7 +342,7 @@ def gate_document(text: str, path_label: str, pack: PatternPack | None = None) -
         if sec.has_heading and "\u2014" in sec.heading_stripped:
             findings.append(
                 {
-                    "rule_id": "PROSE_DASH",
+                    "rule_id": "AI_PROSE_DASH",
                     "section": sec.title,
                     "line": sec.heading_line,
                     "matched": "em dash in heading",
@@ -369,7 +369,7 @@ def gate_document(text: str, path_label: str, pack: PatternPack | None = None) -
             )[:120]
             findings.append(
                 {
-                    "rule_id": "PROSE_DASH",
+                    "rule_id": "AI_PROSE_DASH",
                     "section": sec.title,
                     "line": dash_line,
                     "matched": matched_desc,
@@ -385,7 +385,7 @@ def gate_document(text: str, path_label: str, pack: PatternPack | None = None) -
         if curr.skeleton != "empty" and curr.skeleton == prev.skeleton:
             findings.append(
                 {
-                    "rule_id": "PROSE_SKELETON",
+                    "rule_id": "AI_PROSE_SKELETON",
                     "section": curr.title,
                     "line": curr.heading_line,
                     "matched": f"adjacent duplicate skeleton: {curr.skeleton}"[:120],
@@ -396,7 +396,7 @@ def gate_document(text: str, path_label: str, pack: PatternPack | None = None) -
     if len(sections) >= active_pack.min_sections_for_skeleton_diversity and len(set(skeletons)) == 1:
         findings.append(
             {
-                "rule_id": "PROSE_SKELETON",
+                "rule_id": "AI_PROSE_SKELETON",
                 "section": "(document)",
                 "line": 1,
                 "matched": f"all {len(sections)} sections share skeleton: {skeletons[0]}"[:120],
@@ -417,7 +417,7 @@ def gate_document(text: str, path_label: str, pack: PatternPack | None = None) -
 def _build_report(documents: list[dict]) -> dict:
     finding_count = sum(len(doc["findings"]) for doc in documents)
     return {
-        "contract": "prose-report.v1",
+        "contract": "ai-prose-report.v1",
         "documents": documents,
         "summary": {
             "document_count": len(documents),
@@ -502,7 +502,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         description="Deterministic, offline publishing gate for agent-written Markdown copy."
     )
     parser.add_argument("paths", nargs="*", help="Markdown documents to scan")
-    parser.add_argument("--json", action="store_true", dest="as_json", help="Emit prose-report.v1 JSON")
+    parser.add_argument("--json", action="store_true", dest="as_json", help="Emit ai-prose-report.v1 JSON")
     parser.add_argument("--patterns", type=Path, default=None, help="Path to pattern pack JSON")
     parser.add_argument("--root", type=Path, default=None, help="Confine resolved paths to this directory")
     args = parser.parse_args(argv)
@@ -510,10 +510,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         report = gate_paths(args.paths, patterns_path=args.patterns, root=args.root)
     except GateConfigError as exc:
-        print(f"PROSE_CONFIG: {exc}", file=sys.stderr)
+        print(f"AI_PROSE_CONFIG: {exc}", file=sys.stderr)
         return 2
     except GatePathError as exc:
-        print(f"PROSE_PATH: {exc}", file=sys.stderr)
+        print(f"AI_PROSE_PATH: {exc}", file=sys.stderr)
         return 2
 
     if args.as_json:

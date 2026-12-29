@@ -290,27 +290,27 @@ def test_review_pair() -> str:
     return "two English proposal/mockup pairs match embedded copies; index lists examples"
 
 
-# ---------------------------------------------------------------- (D1) prose gate
-def test_prose_gate_flags_violating_and_passes_clean() -> str:
-    import prose_gate
+# ---------------------------------------------------------------- (D1) AI prose gate
+def test_ai_prose_gate_flags_violating_and_passes_clean() -> str:
+    import ai_prose_gate
     root = str(cp.ROOT)
-    violating = prose_gate.gate_paths(["templates/fixtures/prose-gate/sample-violating.md"], root=root)
-    clean = prose_gate.gate_paths(["templates/fixtures/prose-gate/sample-clean.md"], root=root)
-    assert violating == load("templates/fixtures/prose-gate/report-violating.json")
-    assert clean == load("templates/fixtures/prose-gate/report-clean.json")
+    violating = ai_prose_gate.gate_paths(["templates/fixtures/ai-prose-gate/sample-violating.md"], root=root)
+    clean = ai_prose_gate.gate_paths(["templates/fixtures/ai-prose-gate/sample-clean.md"], root=root)
+    assert violating == load("templates/fixtures/ai-prose-gate/report-violating.json")
+    assert clean == load("templates/fixtures/ai-prose-gate/report-clean.json")
     assert clean["summary"] == {"document_count": 1, "finding_count": 0, "ok": True}
     rules = {f["rule_id"] for f in violating["documents"][0]["findings"]}
-    assert rules == {"PROSE_PHRASE", "PROSE_DASH", "PROSE_SKELETON"}, rules
-    schema = load("templates/schema/prose-report.schema.json")
+    assert rules == {"AI_PROSE_PHRASE", "AI_PROSE_DASH", "AI_PROSE_SKELETON"}, rules
+    schema = load("templates/schema/ai-prose-report.schema.json")
     assert cp.validate(violating, schema) == []
     assert cp.validate(clean, schema) == []
-    exempt = prose_gate.gate_text(
+    exempt = ai_prose_gate.gate_text(
         "## A\n\nUse `不是流程慢而是規則舊` and `not just a tool but a rule`.\n", "inline.md"
     )
     assert exempt["documents"][0]["findings"] == []
-    dash = prose_gate.gate_text("## 進度——評審\n\n正文。\n", "heading.md")
-    assert [f["rule_id"] for f in dash["documents"][0]["findings"]] == ["PROSE_DASH"]
-    pre = prose_gate.gate_text("Intro text before any heading.\n\n## A\n\n- one\n", "pre.md")
+    dash = ai_prose_gate.gate_text("## 進度——評審\n\n正文。\n", "heading.md")
+    assert [f["rule_id"] for f in dash["documents"][0]["findings"]] == ["AI_PROSE_DASH"]
+    pre = ai_prose_gate.gate_text("Intro text before any heading.\n\n## A\n\n- one\n", "pre.md")
     assert pre["documents"][0]["skeletons"] == ["p", "list"]
     import os
     import tempfile
@@ -319,16 +319,16 @@ def test_prose_gate_flags_violating_and_passes_clean() -> str:
         handle.write("## A\n\nbody\n")
         handle.close()
         try:
-            prose_gate.gate_paths([handle.name], root=root)
-        except prose_gate.GatePathError:
+            ai_prose_gate.gate_paths([handle.name], root=root)
+        except ai_prose_gate.GatePathError:
             pass
         else:
             raise AssertionError("path outside --root accepted")
     finally:
         os.unlink(handle.name)
     try:
-        prose_gate.parse_patterns({"format": 1}, "bad.json")
-    except prose_gate.GateConfigError:
+        ai_prose_gate.parse_patterns({"format": 1}, "bad.json")
+    except ai_prose_gate.GateConfigError:
         pass
     else:
         raise AssertionError("malformed pattern pack accepted")
@@ -348,7 +348,7 @@ def main() -> int:
         ("C4 file provenance matches the binding", test_file_provenance_matches_the_binding),
         ("B4/C1/C2 document contracts agree", test_doc_contracts_agree),
         ("Design review example", test_review_pair),
-        ("D1 prose gate flags violating, passes clean", test_prose_gate_flags_violating_and_passes_clean),
+        ("D1 AI prose gate flags violating, passes clean", test_ai_prose_gate_flags_violating_and_passes_clean),
     ]
     for name, fn in tests:
         test(name, fn)

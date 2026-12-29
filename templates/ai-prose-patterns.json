@@ -1,7 +1,7 @@
 {
   "format": 1,
   "version": "1.0.0",
-  "description": "Canonical pattern pack for the optional prose-gate capability. Data, not prompt text: edit and review like any other contract template.",
+  "description": "Canonical pattern pack for the optional ai-prose-gate capability. Data, not prompt text: edit and review like any other contract template.",
   "limits": {
     "dash_per_100_words": 2.0,
     "min_words_for_density": 80,

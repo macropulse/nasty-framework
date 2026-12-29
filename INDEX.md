@@ -6,12 +6,12 @@ templates that belong to it; `shared_artifacts` are cross-cutting aids.
 
 | Capability | Reference | Contracts | Templates |
 |---|---|---|---|
+| `ai-prose-gate` | `references/ai-prose-gate.md` | `ai-prose-report.v1` | `templates/ai-prose-patterns.json`, `templates/fixtures/ai-prose-gate/sample-violating.md`, `templates/fixtures/ai-prose-gate/sample-clean.md` |
 | `context-extensions` | `references/context-and-extensions.md` | — | — |
 | `design-defaults` | `references/design-defaults.md` | — | `templates/design-defaults-checklist.md` |
 | `episode-timeline` | `references/episode-timeline.md` | `timeline-event.v1` | `templates/wireframes/agent-context-timeline.html` |
 | `explicit-context` | `references/explicit-context.md` | `context-chip.v1` | `templates/wireframes/agent-context-timeline.html` |
 | `mcp-policy` | `references/mcp-and-policy.md` | — | — |
-| `prose-gate` | `references/prose-gate.md` | `prose-report.v1` | `templates/prose-patterns.json`, `templates/fixtures/prose-gate/sample-violating.md`, `templates/fixtures/prose-gate/sample-clean.md` |
 | `retrofit-existing-app` | `references/retrofit-existing-app.md` | — | `templates/retrofit-invariants.spec.ts` |
 | `runtime-delegation` | `references/runtime-and-delegation.md` | — | `templates/worker-manifest.coordinator.json`, `templates/worker-manifest.policy-lookup.json` |
 | `storage-artifacts` | `references/storage-and-artifacts.md` | `artifact-envelope.v1`, `file-event.v1` | — |

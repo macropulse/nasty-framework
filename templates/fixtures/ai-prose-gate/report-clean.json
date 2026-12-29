@@ -1,8 +1,8 @@
 {
-  "contract": "prose-report.v1",
+  "contract": "ai-prose-report.v1",
   "documents": [
     {
-      "path": "templates/fixtures/prose-gate/sample-clean.md",
+      "path": "templates/fixtures/ai-prose-gate/sample-clean.md",
       "words": 75,
       "section_count": 4,
       "skeletons": [

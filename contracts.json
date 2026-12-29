@@ -12,7 +12,7 @@
     "explicit-context",
     "episode-timeline",
     "retrofit-existing-app",
-    "prose-gate",
+    "ai-prose-gate",
     "design-defaults"
   ],
   "contracts": {
@@ -62,11 +62,11 @@
         "templates/fixtures/customer-support/timeline/tle_case01_resolved.json"
       ]
     },
-    "prose-report.v1": {
-      "schema": "templates/schema/prose-report.schema.json",
+    "ai-prose-report.v1": {
+      "schema": "templates/schema/ai-prose-report.schema.json",
       "fixtures": [
-        "templates/fixtures/prose-gate/report-violating.json",
-        "templates/fixtures/prose-gate/report-clean.json"
+        "templates/fixtures/ai-prose-gate/report-violating.json",
+        "templates/fixtures/ai-prose-gate/report-clean.json"
       ]
     }
   },
@@ -137,15 +137,15 @@
         "templates/retrofit-invariants.spec.ts"
       ]
     },
-    "prose-gate": {
-      "reference": "references/prose-gate.md",
+    "ai-prose-gate": {
+      "reference": "references/ai-prose-gate.md",
       "contracts": [
-        "prose-report.v1"
+        "ai-prose-report.v1"
       ],
       "templates": [
-        "templates/prose-patterns.json",
-        "templates/fixtures/prose-gate/sample-violating.md",
-        "templates/fixtures/prose-gate/sample-clean.md"
+        "templates/ai-prose-patterns.json",
+        "templates/fixtures/ai-prose-gate/sample-violating.md",
+        "templates/fixtures/ai-prose-gate/sample-clean.md"
       ]
     },
     "design-defaults": {
