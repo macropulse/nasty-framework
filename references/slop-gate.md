@@ -25,9 +25,9 @@ The gate is offline and stdlib-only. The same document and pattern pack always p
 
 ### 2.1 Banned constructions
 
-The list lives in [`templates/slop-patterns.json`](../templates/slop-patterns.json): paired contrastives (「不是…而是…」, 「不仅…更…」), stock connectors (「总而言之」, 「综上所述」, 「值得注意的是」, 「由此可见」, 「众所周知」) and their common English equivalents. Matching is case-insensitive for Latin text; a Chinese pair may span up to 24 characters but never a sentence terminator or a line break. The pack is data: adding or trimming a pattern is a template edit, not a code change.
+The list lives in [`templates/slop-patterns.json`](../templates/slop-patterns.json): paired contrastives (「不是…而是…」, 「不僅…更…」), stock connectors (「總而言之」, 「綜上所述」, 「值得注意的是」, 「由此可見」, 「眾所周知」) and their common English equivalents. Matching is case-insensitive for Latin text; a Chinese pair may span up to 24 characters but never a sentence terminator or a line break. The pack is data: adding or trimming a pattern is a template edit, not a code change. The shipped pack carries Traditional forms; add Simplified variants to the same pack when copy is written in Simplified Chinese.
 
-Flagged shapes include `不是…而是`, `不仅…更`, `总而言之`, and stock Latin phrases such as `not just … but`, `in conclusion`, `delve into`, `leverage`, `seamless`, `robust`.
+Flagged shapes include `不是…而是`, `不僅…更`, `總而言之`, and stock Latin phrases such as `not just … but`, `in conclusion`, `delve into`, `leverage`, `seamless`, `robust`.
 
 ### 2.2 Em dash density
 

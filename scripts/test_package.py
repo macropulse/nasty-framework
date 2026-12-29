@@ -305,10 +305,10 @@ def test_slop_gate_flags_sloppy_and_passes_clean() -> str:
     assert cp.validate(sloppy, schema) == []
     assert cp.validate(clean, schema) == []
     exempt = slop_gate.gate_text(
-        "## A\n\nUse `不是流程慢而是规则旧` and `not just a tool but a rule`.\n", "inline.md"
+        "## A\n\nUse `不是流程慢而是規則舊` and `not just a tool but a rule`.\n", "inline.md"
     )
     assert exempt["documents"][0]["findings"] == []
-    dash = slop_gate.gate_text("## 进度——评审\n\n正文。\n", "heading.md")
+    dash = slop_gate.gate_text("## 進度——評審\n\n正文。\n", "heading.md")
     assert [f["rule_id"] for f in dash["documents"][0]["findings"]] == ["SLOP_DASH"]
     pre = slop_gate.gate_text("Intro text before any heading.\n\n## A\n\n- one\n", "pre.md")
     assert pre["documents"][0]["skeletons"] == ["p", "list"]

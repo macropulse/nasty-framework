@@ -17,26 +17,26 @@
     {
       "id": "zh-bu-jin-geng",
       "language": "zh",
-      "label": "不仅…更…",
-      "regex": "不仅[^。！？.!?\\n]{0,24}更"
+      "label": "不僅…更…",
+      "regex": "不僅[^。！？.!?\\n]{0,24}更"
     },
     {
       "id": "zh-zong-er-yan-zhi",
       "language": "zh",
-      "label": "总而言之",
-      "regex": "总而言之"
+      "label": "總而言之",
+      "regex": "總而言之"
     },
     {
       "id": "zh-zong-shang-suo-shu",
       "language": "zh",
-      "label": "综上所述",
-      "regex": "综上所述"
+      "label": "綜上所述",
+      "regex": "綜上所述"
     },
     {
       "id": "zh-you-ci-ke-jian",
       "language": "zh",
-      "label": "由此可见",
-      "regex": "由此可见"
+      "label": "由此可見",
+      "regex": "由此可見"
     },
     {
       "id": "zh-zhi-de-zhu-yi",
@@ -47,20 +47,20 @@
     {
       "id": "zh-zhong-suo-zhou-zhi",
       "language": "zh",
-      "label": "众所周知",
-      "regex": "众所周知"
+      "label": "眾所周知",
+      "regex": "眾所周知"
     },
     {
       "id": "zh-bu-jin-ru-ci",
       "language": "zh",
-      "label": "不仅如此",
-      "regex": "不仅如此"
+      "label": "不僅如此",
+      "regex": "不僅如此"
     },
     {
       "id": "zh-zai-dang-jin",
       "language": "zh",
-      "label": "在当今",
-      "regex": "在当今"
+      "label": "在當今",
+      "regex": "在當今"
     },
     {
       "id": "en-not-just-but",
