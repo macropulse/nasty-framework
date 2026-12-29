@@ -118,6 +118,7 @@ end-to-end result. For Markdown a person will read, adopt the optional [`slop-ga
 | [references/explicit-context.md](references/explicit-context.md) | Optional `explicit-context`: framed composer, removable context chips, the pending-slot bus, signals vs episodes |
 | [references/episode-timeline.md](references/episode-timeline.md) | Optional `episode-timeline`: ordered event projection, add-as-context and open actions, fixed status vocabulary |
 | [references/slop-gate.md](references/slop-gate.md) | Optional `slop-gate`: deterministic publishing gate for agent-written copy (banned constructions, em dash density, section skeletons) |
+| [references/design-slop.md](references/design-slop.md) | Optional `design-slop`: default visual posture and per-screen checklist for a new surface (spacing and radius scales, accents, icons, nesting, gradients) |
 | [references/context-and-extensions.md](references/context-and-extensions.md) | Memory, runtime skills, recipes, blueprints, gated extras |
 | [references/acceptance.md](references/acceptance.md) | Vertical slice, role/tool matrix, schemas, QA and portability checklists |
 | [templates/README.md](templates/README.md) | Copyable matrix, manifests, schemas, fixtures, evidence sheet |

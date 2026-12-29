@@ -7,6 +7,7 @@ templates that belong to it; `shared_artifacts` are cross-cutting aids.
 | Capability | Reference | Contracts | Templates |
 |---|---|---|---|
 | `context-extensions` | `references/context-and-extensions.md` | — | — |
+| `design-slop` | `references/design-slop.md` | — | `templates/design-slop-checklist.md` |
 | `episode-timeline` | `references/episode-timeline.md` | `timeline-event.v1` | `templates/wireframes/agent-context-timeline.html` |
 | `explicit-context` | `references/explicit-context.md` | `context-chip.v1` | `templates/wireframes/agent-context-timeline.html` |
 | `mcp-policy` | `references/mcp-and-policy.md` | — | — |

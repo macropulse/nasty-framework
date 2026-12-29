@@ -12,7 +12,8 @@
     "explicit-context",
     "episode-timeline",
     "retrofit-existing-app",
-    "slop-gate"
+    "slop-gate",
+    "design-slop"
   ],
   "contracts": {
     "artifact-envelope.v1": {
@@ -145,6 +146,13 @@
         "templates/slop-patterns.json",
         "templates/fixtures/slop-gate/sample-sloppy.md",
         "templates/fixtures/slop-gate/sample-clean.md"
+      ]
+    },
+    "design-slop": {
+      "reference": "references/design-slop.md",
+      "contracts": [],
+      "templates": [
+        "templates/design-slop-checklist.md"
       ]
     }
   },

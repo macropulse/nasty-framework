@@ -110,6 +110,7 @@ These examples are illustrative, not normative. See the [examples index](docs/ex
 | [`references/explicit-context.md`](references/explicit-context.md) | Optional `explicit-context`: framed composer, context chips, pending-slot bus, signals vs episodes |
 | [`references/episode-timeline.md`](references/episode-timeline.md) | Optional `episode-timeline`: ordered event projection, add-as-context/open, fixed status vocabulary |
 | [`references/slop-gate.md`](references/slop-gate.md) | Optional `slop-gate`: deterministic publishing gate for agent-written Markdown copy |
+| [`references/design-slop.md`](references/design-slop.md) | Optional `design-slop`: default visual posture and per-screen checklist for a new surface |
 | [`references/context-and-extensions.md`](references/context-and-extensions.md) | Memory, runtime skills, recipes, blueprints, gated extras |
 | [`references/acceptance.md`](references/acceptance.md) | Vertical slice, role/tool matrix, QA and portability checklists |
 | [`templates/wireframes/shell-3tier.html`](templates/wireframes/shell-3tier.html) | Self-contained 3-tier annotated wireframe reference (Desktop / Foldable / Phone) |
