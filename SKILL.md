@@ -1,7 +1,7 @@
 ---
 name: nasty-framework
 description: "Use when designing an agent workspace or workbench."
-version: 1.7.0
+version: 1.8.0
 license: MIT
 ---
 
@@ -117,6 +117,7 @@ end-to-end result.
 | [references/retrofit-existing-app.md](references/retrofit-existing-app.md) | Retrofit checklist: menu completeness, folded rail, composer frame, stacking ladder, legacy CSS audit, media failure states |
 | [references/explicit-context.md](references/explicit-context.md) | Optional `explicit-context`: framed composer, removable context chips, the pending-slot bus, signals vs episodes |
 | [references/episode-timeline.md](references/episode-timeline.md) | Optional `episode-timeline`: ordered event projection, add-as-context and open actions, fixed status vocabulary |
+| [references/design-defaults.md](references/design-defaults.md) | Optional `design-defaults`: visual defaults for a new surface (radius, spacing, alignment, hierarchy, colour, identity) and the screenshot checklist before handover |
 | [references/context-and-extensions.md](references/context-and-extensions.md) | Memory, runtime skills, recipes, blueprints, gated extras |
 | [references/acceptance.md](references/acceptance.md) | Vertical slice, role/tool matrix, schemas, QA and portability checklists |
 | [templates/README.md](templates/README.md) | Copyable matrix, manifests, schemas, fixtures, evidence sheet |

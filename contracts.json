@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "framework_version": "1.7.0",
-  "compatibility_base": "1.6.0",
+  "framework_version": "1.8.0",
+  "compatibility_base": "1.7.0",
   "capabilities": [
     "workbench-ux",
     "workspace-access",
@@ -11,7 +11,8 @@
     "context-extensions",
     "explicit-context",
     "episode-timeline",
-    "retrofit-existing-app"
+    "retrofit-existing-app",
+    "design-defaults"
   ],
   "contracts": {
     "artifact-envelope.v1": {
@@ -126,6 +127,13 @@
       "contracts": [],
       "templates": [
         "templates/retrofit-invariants.spec.ts"
+      ]
+    },
+    "design-defaults": {
+      "reference": "references/design-defaults.md",
+      "contracts": [],
+      "templates": [
+        "templates/design-defaults-checklist.md"
       ]
     }
   },

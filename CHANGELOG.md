@@ -1,5 +1,9 @@
 # Release notes
 
+## 1.8.0
+
+- Add the optional `design-defaults` capability: shape and radius, spacing, alignment, hierarchy, colour and decoration, and product-identity defaults for a new surface (size-stepped concentric radii, the 4/8/12/16/24/32/48px spacing scale with intra-group smaller than inter-group, uniform icon metrics, one focal point per region, no blanket bold, no default blue-purple gradient or glow, no colour chip behind every icon, no card-inside-card, soft shadows, non-colour state signals, realistic content), plus the mandatory desktop/tablet/phone screenshot check before handover, with a copyable checklist in `templates/design-defaults-checklist.md`.
+
 ## 1.7.0
 
 - Set `compatibility_base` to `1.6.0` (it was left at `1.5.2` when v1.6.0 shipped), fixing the Compatibility CI gate that compares against the newest released ancestor.

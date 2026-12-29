@@ -109,6 +109,7 @@ These examples are illustrative, not normative. See the [examples index](docs/ex
 | [`references/workbench-ux.md`](references/workbench-ux.md) | Three regions, dual tab stores, focus safety, 3-tier responsive shell, spatial budgets |
 | [`references/explicit-context.md`](references/explicit-context.md) | Optional `explicit-context`: framed composer, context chips, pending-slot bus, signals vs episodes |
 | [`references/episode-timeline.md`](references/episode-timeline.md) | Optional `episode-timeline`: ordered event projection, add-as-context/open, fixed status vocabulary |
+| [`references/design-defaults.md`](references/design-defaults.md) | Optional `design-defaults`: visual defaults for a new surface and the desktop/tablet/phone checklist before handover |
 | [`references/context-and-extensions.md`](references/context-and-extensions.md) | Memory, runtime skills, recipes, blueprints, gated extras |
 | [`references/acceptance.md`](references/acceptance.md) | Vertical slice, role/tool matrix, QA and portability checklists |
 | [`templates/wireframes/shell-3tier.html`](templates/wireframes/shell-3tier.html) | Self-contained 3-tier annotated wireframe reference (Desktop / Foldable / Phone) |
