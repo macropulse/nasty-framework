@@ -170,12 +170,14 @@ def strip_markdown(text: str) -> str:
     normalized = text.replace("\r\n", "\n").replace("\r", "\n")
     lines = normalized.split("\n")
 
-    # 1. YAML front matter at very top of file
+    # 1. YAML front matter at very top of file. A leading --- thematic break with
+    #    no key: line inside is not front matter and stays in scope.
     if lines and lines[0].strip() == "---":
         for idx in range(1, len(lines)):
             if lines[idx].strip() in ("---", "..."):
-                for clear_idx in range(0, idx + 1):
-                    lines[clear_idx] = ""
+                if any(re.match(r"^[A-Za-z0-9_-]+\s*:", line) for line in lines[1:idx]):
+                    for clear_idx in range(0, idx + 1):
+                        lines[clear_idx] = ""
                 break
 
     # 2. Fenced code blocks (``` or ~~~)
@@ -431,24 +433,15 @@ def gate_text(text: str, path_label: str, pack: PatternPack | None = None) -> di
 
 def _resolve_document_path(raw_path: str, root_resolved: Path | None) -> Path:
     candidate = Path(raw_path)
+    if root_resolved is not None and not candidate.is_absolute():
+        resolved = (root_resolved / candidate).resolve()
+    else:
+        resolved = candidate.resolve()
     if root_resolved is not None:
-        if candidate.is_absolute():
-            resolved = candidate.resolve()
-        else:
-            by_cwd = candidate.resolve()
-            by_root = (root_resolved / candidate).resolve()
-            if by_cwd.exists():
-                resolved = by_cwd
-            elif by_root.exists():
-                resolved = by_root
-            else:
-                resolved = by_cwd
         try:
             resolved.relative_to(root_resolved)
         except ValueError as exc:
             raise GatePathError(f"path outside root ({root_resolved}): {raw_path}") from exc
-    else:
-        resolved = candidate.resolve()
 
     if not resolved.is_file():
         raise GatePathError(f"unreadable or missing file: {raw_path}")

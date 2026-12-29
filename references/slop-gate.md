@@ -38,9 +38,9 @@ Flagged shapes include `不是…而是`, `不仅…更`, `总而言之`, and st
 
 ### 2.3 Section skeletons
 
-A section is the text under an ATX heading, up to the next heading. Its skeleton is the ordered list of block kinds after the exemptions are removed, joined by `+`: `p` for a paragraph, `list`, `table`, `quote`; consecutive blocks of one kind collapse to one entry; a heading-only section is `empty`.
+A section is the text under an ATX heading, up to the next heading; text before the first heading is a preamble section when it has any content, titled `(preamble)`. Its skeleton is the ordered list of block kinds after the exemptions are removed, joined by `+`: `p` for a paragraph, `list`, `table`, `quote`; consecutive blocks of one kind collapse to one entry; a heading-only section is `empty`.
 
-- Two adjacent sections must not share a skeleton.
+- Two adjacent non-empty sections must not share a skeleton; heading-only (`empty`) sections are skipped by the adjacency check.
 - A document with three or more sections must not use a single skeleton throughout.
 - This is the "change the skeleton, not the synonyms" rule from the publishing workflow. Fixing a flagged section means re-blocking it (table, list, quote, shorter claim), not swapping words inside the same shape.
 

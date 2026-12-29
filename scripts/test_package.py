@@ -310,13 +310,29 @@ def test_slop_gate_flags_sloppy_and_passes_clean() -> str:
     assert exempt["documents"][0]["findings"] == []
     dash = slop_gate.gate_text("## 进度——评审\n\n正文。\n", "heading.md")
     assert [f["rule_id"] for f in dash["documents"][0]["findings"]] == ["SLOP_DASH"]
+    pre = slop_gate.gate_text("Intro text before any heading.\n\n## A\n\n- one\n", "pre.md")
+    assert pre["documents"][0]["skeletons"] == ["p", "list"]
+    import os
+    import tempfile
+    handle = tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8")
+    try:
+        handle.write("## A\n\nbody\n")
+        handle.close()
+        try:
+            slop_gate.gate_paths([handle.name], root=root)
+        except slop_gate.GatePathError:
+            pass
+        else:
+            raise AssertionError("path outside --root accepted")
+    finally:
+        os.unlink(handle.name)
     try:
         slop_gate.parse_patterns({"format": 1}, "bad.json")
     except slop_gate.GateConfigError:
         pass
     else:
         raise AssertionError("malformed pattern pack accepted")
-    return "sloppy sample flags all three rules; clean sample passes; code spans exempt; bad config fails closed"
+    return "sloppy sample flags all three rules; clean sample passes; code spans exempt; preamble detected; root confinement enforced; bad config fails closed"
 
 
 def main() -> int:
